@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidbits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a small, warm social journal; sophisticated, unhurried, a little playful.
+   IDEA: a shared scrapbook - each tidbit is a paper page with taped photos and mood stickers.
+   PICTURE: home hero is a taped collage of the latest real photos from the database beside the slogan.
+   COLOUR and TYPE: warm ivory, lavender, dusty pink, butter, sage; Fraunces editorial serif, DM Sans, Caveat for handwritten notes.
+   LAYOUT: slim top bar with five sections + understated "Behind the app"; single calm feed column with a quiet side rail. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6ec,#1c1820);--paper:light-dark(#fffdf8,#26212b);--ink:light-dark(#2b2530,#f1ebe2);--soft:light-dark(#6e6573,#b5abb8);
+--line:light-dark(#ebe2d3,#3a3340);--dot:light-dark(#efe6d6,#2a2430);
+--lav:light-dark(#cdbeeb,#4b3f6b);--lavd:light-dark(#6d5ba8,#c4b5f0);--pink:light-dark(#efcace,#5e3a40);--pinkd:light-dark(#b06e78,#f0b3bb);
+--butter:light-dark(#f6e3a1,#5a4d1e);--sage:light-dark(#c8d7bb,#3c4c36);--saged:light-dark(#57734e,#b5d0a6);
+--err:light-dark(#a8323a,#ff9aa2);--errbg:light-dark(#fbe7e8,#3d1d21);--ok:light-dark(#3f6b37,#a9dc9b);--okbg:light-dark(#e6f1df,#1f3320)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;
+  background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+a{color:var(--lavd)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+button.soft{background:transparent;border-color:transparent;color:var(--soft)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+input,select,textarea{min-height:44px;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);width:100%}
+textarea{resize:vertical}
+label{display:block;font-size:14px;color:var(--soft);margin:12px 0 4px}
+.hand{font-family:Caveat,cursive;font-weight:600}
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1180px;margin:auto;padding:10px max(4vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{font-family:Fraunces,serif;font-style:italic;font-size:30px;font-weight:600;text-decoration:none;color:var(--ink);position:relative;padding:0 4px}
+.logo::after{content:"";position:absolute;left:-4px;right:-6px;bottom:6px;height:11px;background:var(--butter);z-index:-1;transform:rotate(-1.5deg);border-radius:3px}
+nav.main{display:flex;gap:2px;flex-wrap:wrap;flex:1}
+nav.main a{text-decoration:none;color:var(--soft);padding:8px 12px;border-radius:999px;font-weight:500;white-space:nowrap}
+nav.main a[aria-current=page]{color:var(--ink);background:var(--lav)}
+.behind-link{font-size:14px;color:var(--soft);text-decoration:none;border:1px dashed var(--line);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.behind-link[aria-current=page]{border-style:solid;border-color:var(--lavd);color:var(--lavd)}
+.who-pick{display:flex;align-items:center;gap:8px}
+.who-pick select{width:auto;min-height:40px;padding:6px 10px;font-size:14px;border-radius:999px}
+@media(max-width:820px){nav.main{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}nav.main a{flex:none}}
+main{max-width:1180px;margin:auto;padding:28px max(4vw,16px) 64px}
+.view{display:none}.view.on{display:block}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:48px}
+.hero h1{font-size:clamp(34px,4.6vw,52px);letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--pinkd)}
+.hero p{font-size:17px;color:var(--soft);max-width:34em;margin:16px 0 22px}
+.collage{position:relative;height:clamp(300px,34vw,430px)}
+.pol{position:absolute;background:#fff;padding:10px 10px 34px;box-shadow:0 10px 24px #2b25301f,0 1px 0 #2b253012;width:44%;aspect-ratio:4/4.6}
+.pol .ph{width:100%;height:100%;background:var(--lav);display:grid;place-items:center;font-size:44px;overflow:hidden}
+.pol img{width:100%;height:100%;object-fit:cover;display:block}
+.pol .cap{position:absolute;left:12px;right:12px;bottom:6px;font-family:Caveat,cursive;font-size:20px;color:#3a3340;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pol::before{content:"";position:absolute;top:-12px;left:30%;width:40%;height:24px;background:color-mix(in srgb,var(--pink) 75%,transparent);transform:rotate(-4deg)}
+.pol:nth-child(1){left:2%;top:8%;transform:rotate(-6deg)}
+.pol:nth-child(2){left:42%;top:0;transform:rotate(4deg);z-index:2}.pol:nth-child(2)::before{background:color-mix(in srgb,var(--sage) 80%,transparent)}
+.pol:nth-child(3){left:26%;top:27%;transform:rotate(-1deg);z-index:3}.pol:nth-child(3)::before{background:color-mix(in srgb,var(--butter) 85%,transparent)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.collage{height:300px;max-width:440px}}
+/* layout */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:32px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.rail{display:grid;gap:18px;position:sticky;top:84px}
+@media(max-width:900px){.rail{position:static}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h2{font-size:22px;margin-bottom:6px}
+.sec-h{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin:0 0 16px}
+.sec-h h2{font-size:clamp(26px,3vw,34px)}
+.sec-h p{margin:0;color:var(--soft)}
+.prompt-card{background:var(--butter);border:0;position:relative}
+.prompt-card .q{font-family:Fraunces,serif;font-size:21px;line-height:1.3;margin:6px 0 14px}
+.prompt-card small{color:color-mix(in srgb,var(--ink) 70%,transparent)}
+/* compose */
+.compose{margin-bottom:22px}
+.compose summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--paper);border:1px solid var(--line);border-radius:18px;color:var(--soft);min-height:56px}
+.compose summary::-webkit-details-marker{display:none}
+.compose[open] summary{border-radius:18px 18px 0 0;border-bottom-style:dashed}
+.compose form{background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;padding:4px 20px 20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.block{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;padding:10px;border:1px dashed var(--line);border-radius:12px;margin-top:8px}
+.block > :nth-child(n+3){grid-column:2}
+.block label{margin:0;font-size:13px}
+.block input[type=file]{min-height:40px;padding:6px;font-size:14px}
+@media(max-width:600px){.block{grid-template-columns:minmax(0,1fr)}.block > :nth-child(n+3){grid-column:1}}
+.row-end{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+/* tidbit card */
+.feed{display:grid;gap:22px}
+.tb{background:var(--paper);border:1px solid var(--line);border-radius:6px 6px 18px 18px;padding:20px 22px 16px;position:relative;box-shadow:0 1px 0 var(--line),0 12px 28px -18px #2b253033}
+.tb::before{content:"";position:absolute;top:-1px;left:22px;width:64px;height:6px;border-radius:0 0 4px 4px;background:var(--accent,var(--lav))}
+.tb-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.who{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;min-height:0;text-align:left;border-radius:10px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#2b2530;flex:none}
+.who b{display:block;line-height:1.2}.who small{color:var(--soft);font-size:13px}
+.vis{font-size:13px;color:var(--soft);white-space:nowrap}
+.tb h3{font-size:26px;margin:14px 0 4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:13px;padding:3px 11px;border-radius:999px;background:var(--sage);white-space:nowrap}
+.mood{font-size:13px;padding:3px 11px 3px 6px;border-radius:999px;background:var(--pink);white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.mood i{font-style:normal;font-size:16px;width:22px;height:22px;display:grid;place-items:center;background:var(--paper);border-radius:50%}
+.prompt-line{font-family:Fraunces,serif;font-style:italic;color:var(--soft);margin:2px 0 8px;font-size:15px}
+.blk{margin:10px 0}
+.blk .k{font-size:12px;color:var(--soft);margin-right:6px}
+.txt{font-size:17px;margin:10px 0}
+.photo{margin:16px 0 10px;position:relative;background:#fff;padding:10px 10px 12px;box-shadow:0 6px 18px #2b25301c;transform:rotate(-.6deg);max-width:560px}
+.photo::before,.photo::after{content:"";position:absolute;width:74px;height:22px;top:-10px;background:color-mix(in srgb,var(--lav) 70%,transparent)}
+.photo::before{left:-14px;transform:rotate(-30deg)}.photo::after{right:-14px;transform:rotate(30deg);background:color-mix(in srgb,var(--butter) 80%,transparent)}
+.photo img{display:block;width:100%;max-height:420px;object-fit:cover}
+.photo figcaption{font-family:Caveat,cursive;font-size:21px;color:#3a3340;margin-top:6px;line-height:1.2}
+.photo .credit{font-family:"DM Sans",sans-serif;font-size:11px;color:#8a8190;margin-top:2px}
+.song iframe{display:block;width:100%;max-width:660px;height:175px;border:0;border-radius:14px;overflow:hidden;background:var(--dot)}
+.linkcard{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:12px;background:var(--dot);text-decoration:none;color:var(--ink);font-size:15px;max-width:100%;overflow-wrap:anywhere}
+.rating{color:var(--pinkd);font-size:19px;letter-spacing:2px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.acts button{min-height:38px;padding:0 13px;font-size:14px}
+.acts .on{background:var(--pink);border-color:var(--pink)}
+.acts .fav-on{background:var(--butter);border-color:var(--butter)}
+.acts .spacer{flex:1}
+.cmts{margin-top:10px;font-size:15px}
+.cmts p{margin:6px 0}
+.cform,.fform{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cform input{flex:1 1 200px;min-height:40px}.cform button,.fform button{min-height:40px}
+.fform{background:var(--dot);padding:12px;border-radius:14px}
+.fform select{flex:0 1 160px;min-height:40px}.fform input{flex:1 1 180px;min-height:40px}
+.fform p{flex-basis:100%;margin:0;font-size:13px;color:var(--soft)}
+.msg{margin-top:10px;padding:10px 14px;border-radius:12px;font-size:14px;display:none}
+.msg.err{display:block;background:var(--errbg);color:var(--err)}.msg.ok{display:block;background:var(--okbg);color:var(--ok)}
+.empty{padding:36px 24px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:18px;background:var(--paper)}
+/* chips, people */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chips button{min-height:38px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.people{list-style:none;margin:0;padding:0}
+.people li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.people li:first-child{border-top:0}
+.people .who{flex:1}
+.people button.f{min-height:36px;font-size:13px;padding:0 14px}
+/* journal */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.stat b{display:block;font-family:Fraunces,serif;font-size:clamp(30px,4vw,40px);line-height:1}
+.stat span{color:var(--soft);font-size:14px}
+.stat:nth-child(1){background:var(--lav);border-color:transparent}.stat:nth-child(2){background:var(--sage);border-color:transparent}.stat:nth-child(3){background:var(--pink);border-color:transparent}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
+.cal div{aspect-ratio:1;border-radius:8px;background:var(--dot);display:grid;place-items:center;font-size:12px;color:var(--soft)}
+.cal div.on{background:var(--lavd);color:var(--paper);font-weight:700}
+.cal div.today{outline:2px solid var(--pinkd);outline-offset:1px}
+/* favorites */
+.week{margin-bottom:30px}
+.week h3{font-size:22px;margin-bottom:12px}
+.favs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.fav{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.fav .top{height:130px;background:var(--butter);display:grid;place-items:center;font-size:40px}
+.fav .top img{width:100%;height:100%;object-fit:cover}
+.fav .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.fav .note{font-family:Caveat,cursive;font-size:22px;line-height:1.15}
+.fav button{align-self:flex-start;min-height:34px;font-size:13px;margin-top:auto}
+/* profile */
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-bottom:24px}
+.prof .av{width:96px;height:96px;font-size:32px;font-family:Fraunces,serif}
+.prof h2{font-size:clamp(30px,4vw,42px)}
+.prof .bio{font-family:Fraunces,serif;font-style:italic;color:var(--soft);font-size:18px;margin:6px 0}
+.counts{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--soft);font-size:15px}.counts b{color:var(--ink)}
+/* behind */
+.behind-intro{max-width:760px;margin-bottom:22px}
+.behind-intro h1{font-size:clamp(32px,4vw,46px)}
+.behind-intro p{color:var(--soft);font-size:17px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.tabs a{text-decoration:none;color:var(--soft);padding:10px 16px;border-bottom:3px solid transparent;font-weight:500;margin-bottom:-1px}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--lavd)}
+.er{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:24px;overflow-x:auto}
+.er svg{display:block;width:100%;min-width:760px;height:auto}
+.er .box{cursor:pointer}
+.er .box rect.bg{fill:var(--paper);stroke:var(--line)}
+.er .box.sel rect.bg{stroke:var(--lavd);stroke-width:2.5}
+.er .box rect.hd{fill:var(--lav)}
+.er text{font-family:"DM Sans",sans-serif;font-size:13px;fill:var(--ink)}
+.er text.t{font-family:Fraunces,serif;font-size:15px;font-weight:600}
+.er text.kk{font-size:10px;font-weight:700;fill:var(--lavd)}
+.er path{fill:none;stroke:var(--pinkd);stroke-width:1.6}
+.tgrid{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.tlist{display:grid;gap:6px}
+.tlist button,.qlist button{text-align:left;border-radius:12px;display:flex;justify-content:space-between;gap:10px;align-items:center;height:auto;padding:10px 14px}
+.tlist button[aria-pressed=true],.qlist button[aria-pressed=true]{background:var(--lav);border-color:transparent}
+.tlist small,.qlist small{color:var(--soft)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--dot);font-weight:700;white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+td.null{color:var(--soft);font-style:italic}
+td code,.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:4px;white-space:nowrap}
+.b-pk{background:var(--butter)}.b-fk{background:var(--lav)}.b-nn{background:var(--sage)}.b-op{background:var(--dot);color:var(--soft)}
+pre{margin:0;padding:16px;border-radius:14px;background:light-dark(#2b2530,#0f0c12);color:#efe8f7;font:13px/1.65 "JetBrains Mono",monospace;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+details.ddl summary{cursor:pointer;color:var(--lavd);margin:14px 0 8px;font-weight:500}
+.h3s{font-size:20px;margin:22px 0 10px}
+.qgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.qlist{display:grid;gap:6px}
+.qlist h4{margin:14px 0 4px;font-size:13px;color:var(--soft);font-weight:500}
+.qlist h4:first-child{margin-top:0}
+.qhead h2{font-size:28px}
+.qhead p{color:var(--soft);margin:8px 0 14px}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.rules{display:grid;gap:16px}
+.rule{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.rule-h{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.rule-h h3{font-family:"DM Sans",sans-serif;font-size:17px;font-weight:700}
+.kind{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--lav);white-space:nowrap}
+.kind[data-k="Unique"]{background:var(--sage)}.kind[data-k="Check"]{background:var(--butter)}.kind[data-k="Not null"]{background:var(--pink)}.kind[data-k="Foreign key"]{background:var(--lav)}.kind[data-k="Primary key"]{background:#f3d9b8;color:#2b2530}.kind[data-k="Referential action"]{background:var(--dot)}
+.ex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:760px){.ex{grid-template-columns:minmax(0,1fr)}}
+.ex > div{border:1px dashed var(--line);border-radius:14px;padding:12px}
+.ex h4{margin:0 0 6px;font-size:13px;color:var(--soft);font-weight:500}
+.ex code{display:block;font-family:"JetBrains Mono",monospace;font-size:12.5px;overflow-wrap:anywhere}
+.res{margin-top:8px;font-size:14px;padding:8px 10px;border-radius:10px}
+.res.good{background:var(--okbg);color:var(--ok)}.res.bad{background:var(--errbg);color:var(--err)}
+.verdict{font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.verdict.pass{background:var(--okbg);color:var(--ok)}.verdict.fail{background:var(--errbg);color:var(--err)}
+.why{margin:10px 0 0;color:var(--soft);font-size:14px}
+.summary{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+footer.site{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 48px;color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;border-top:1px solid var(--line)}
+footer.site button{min-height:36px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:16px;max-width:min(560px,92vw);z-index:20;transition:transform .25s ease;font-size:15px}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.toast details{margin-top:6px;font-size:12px}.toast summary{cursor:pointer;opacity:.75}
+.toast code{display:block;font-family:"JetBrains Mono",monospace;font-size:11.5px;opacity:.85;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
+#loading{padding:80px 0;text-align:center;color:var(--soft);font-family:Fraunces,serif;font-size:22px}
+@media(max-width:600px){table{font-size:13px}.stats{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(prefers-reduced-motion:no-preference){.tb.new{animation:land .6s ease-out}@keyframes land{from{transform:translateY(-10px) rotate(-.8deg);opacity:.3}}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <a class="logo" href="#home">tidbits</a>
+  <nav class="main" aria-label="Main">
+    <a href="#home">Home</a><a href="#explore">Explore</a><a href="#journal">My Journal</a><a href="#favorites">Favorites</a><a href="#profile">Profile</a>
+  </nav>
+  <a class="behind-link" href="#behind-tables">Behind the app</a>
+  <span class="who-pick"><label for="me" class="hand" style="margin:0;font-size:20px;color:var(--soft)">you are</label><select id="me" aria-label="Signed in as"></select></span>
+</div></div>
+
+<main>
+  <div id="loading">Opening the journal…</div>
+
+  <!-- HOME -->
+  <section class="view" id="v-home">
+    <div class="hero">
+      <div>
+        <h1>Know who they are, <em>not just what they post.</em></h1>
+        <p>We share milestones and carefully curated snapshots, collect hundreds of followers, and still feel disconnected. Tidbits trades the highlight reel for one small, honest moment a day, so the people you follow get to know who you really are.</p>
+        <button class="primary" type="button" data-act="write">Write today's tidbit</button>
+      </div>
+      <div class="collage" id="collage" aria-hidden="true"></div>
+    </div>
+    <div class="cols">
+      <div>
+        <div id="composeHome"></div>
+        <div class="sec-h"><h2>From your people</h2><p id="homeNote"></p></div>
+        <div class="feed" id="homeFeed"></div>
+      </div>
+      <aside class="rail">
+        <div class="card prompt-card" id="promptCard"></div>
+        <div class="card"><h2>People to know</h2><ul class="people" id="suggest"></ul></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- EXPLORE -->
+  <section class="view" id="v-explore">
+    <div class="sec-h"><h2>Explore</h2><p>Small moments from everyone you're allowed to see.</p></div>
+    <div class="chips" id="cats"></div>
+    <div class="cols">
+      <div class="feed" id="exploreFeed"></div>
+      <aside class="rail"><div class="card"><h2>Everyone on Tidbits</h2><ul class="people" id="everyone"></ul></div></aside>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="view" id="v-journal">
+    <div class="sec-h"><h2>My journal</h2><p>Everything you've written, including private entries.</p></div>
+    <div class="stats" id="jStats"></div>
+    <div class="cols">
+      <div><div id="composeJournal"></div><div class="feed" id="journalFeed"></div></div>
+      <aside class="rail">
+        <div class="card"><h2>Last four weeks</h2><div class="cal" id="cal"></div><p class="note">Each filled square is a day you journaled.</p></div>
+        <div class="card"><h2>Moods</h2><div class="tags" id="moods"></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FAVORITES -->
+  <section class="view" id="v-favorites">
+    <div class="sec-h"><h2>Weekly favorites</h2><p>One pick per category, per week. Save one from any tidbit with ☆.</p></div>
+    <div id="favList"></div>
+  </section>
+
+  <!-- PROFILE -->
+  <section class="view" id="v-profile">
+    <div id="profHead"></div>
+    <div class="cols">
+      <div><div class="sec-h"><h2 id="profFeedTitle">Tidbits</h2></div><div class="feed" id="profFeed"></div></div>
+      <aside class="rail" id="profRail"></aside>
+    </div>
+  </section>
+
+  <!-- BEHIND THE APP -->
+  <section class="view" id="v-behind">
+    <div class="behind-intro">
+      <h1>Behind the app</h1>
+      <p>Tidbits runs on a relational database. Every post, follow, comment, reaction and favorite you make in the app reads and writes the tables below, and the queries and rule tests here run against that same live data.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <a href="#behind-tables">Tables &amp; relationships</a><a href="#behind-queries">Queries</a><a href="#behind-rules">Business rules</a>
+    </div>
+    <div id="b-tables" hidden>
+      <div class="er" id="er"></div>
+      <div class="tgrid"><div class="tlist" id="tlist"></div><div id="tdetail"></div></div>
+    </div>
+    <div id="b-queries" hidden>
+      <div class="qgrid"><div class="qlist" id="qlist"></div><div id="qdetail"></div></div>
+    </div>
+    <div id="b-rules" hidden>
+      <div class="summary"><div class="chips" id="rkinds" style="margin:0"></div><button class="primary" type="button" data-act="runall">Run all tests</button></div>
+      <p class="note" id="rsum" style="margin:-4px 0 14px"></p>
+      <div class="rules" id="rules"></div>
+      <div class="card" style="margin-top:18px"><h2 style="font-size:19px">Enforced by the app: Rule 23</h2><p style="margin:6px 0 0;color:var(--soft)">"Users may only comment on or react to tidbits they are permitted to view" depends on who is looking, so no single-table constraint can express it. The app enforces it with the same visibility condition as Query Q9: feeds only show tidbits you may see, and only those have comment and reaction buttons.</p></div>
+    </div>
+    <p class="note" style="margin-top:28px">The project's database script targets Oracle. This page runs the same tables, keys, constraints, sample data and queries in SQLite inside your browser, so nothing needs a server. Where Oracle and SQLite spell something differently (dates, top-N), the query shows both.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <span><span class="hand" style="font-size:20px">tidbits</span> · small moments, real people · CSC 4480 · Morgan Lin, Leena Fadul, Leyla Dickinson</span>
+  <span><button type="button" class="soft" data-act="reset">Reset demo data</button></span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="text/plain" id="schema">PRAGMA foreign_keys = ON;
+
+CREATE TABLE users (
+  user_id      INTEGER,
+  username     TEXT NOT NULL CHECK (length(username) <= 30),
+  email        TEXT NOT NULL CHECK (length(email) <= 255),
+  display_name TEXT NOT NULL CHECK (length(display_name) <= 60),
+  bio          TEXT CHECK (length(bio) <= 4000),
+  avatar_url   TEXT CHECK (length(avatar_url) <= 500),
+  created_at   TEXT DEFAULT CURRENT_TIMESTAMP NOT NULL,
+  CONSTRAINT pk_users          PRIMARY KEY (user_id),
+  CONSTRAINT uq_users_username UNIQUE (username),
+  CONSTRAINT uq_users_email    UNIQUE (email)
+);
+
+CREATE TABLE content_type (
+  content_type_id INTEGER,
+  type_name       TEXT NOT NULL CHECK (length(type_name) <= 30),
+  CONSTRAINT pk_content_type      PRIMARY KEY (content_type_id),
+  CONSTRAINT uq_content_type_name UNIQUE (type_name)
+);
+
+CREATE TABLE prompt (
+  prompt_id   INTEGER,
+  prompt_text TEXT NOT NULL CHECK (length(prompt_text) <= 200),
+  prompt_date TEXT NOT NULL,
+  CONSTRAINT pk_prompt      PRIMARY KEY (prompt_id),
+  CONSTRAINT uq_prompt_date UNIQUE (prompt_date)
+);
+
+CREATE TABLE category (
+  category_id   INTEGER,
+  category_name TEXT NOT NULL CHECK (length(category_name) <= 30),
+  CONSTRAINT pk_category      PRIMARY KEY (category_id),
+  CONSTRAINT uq_category_name UNIQUE (category_name)
+);
+
+CREATE TABLE tidbit (
+  tidbit_id   INTEGER,
+  user_id     INTEGER NOT NULL,
+  prompt_id   INTEGER,
+  category_id INTEGER,
+  tidbit_date TEXT NOT NULL,
+  title       TEXT NOT NULL CHECK (length(title) <= 120),
+  visibility  TEXT DEFAULT 'public' NOT NULL,
+  mood        TEXT CHECK (length(mood) <= 30),
+  created_at  TEXT DEFAULT CURRENT_TIMESTAMP NOT NULL,
+  updated_at  TEXT,
+  CONSTRAINT pk_tidbit            PRIMARY KEY (tidbit_id),
+  CONSTRAINT uq_tidbit_user_day   UNIQUE (user_id, tidbit_date),
+  CONSTRAINT fk_tidbit_user       FOREIGN KEY (user_id)     REFERENCES users(user_id),
+  CONSTRAINT fk_tidbit_prompt     FOREIGN KEY (prompt_id)   REFERENCES prompt(prompt_id),
+  CONSTRAINT fk_tidbit_category   FOREIGN KEY (category_id) REFERENCES category(category_id),
+  CONSTRAINT ck_tidbit_visibility CHECK (visibility IN ('public', 'followers', 'private'))
+);
+
+CREATE TABLE content (
+  tidbit_id       INTEGER NOT NULL,
+  position        INTEGER NOT NULL,
+  content_type_id INTEGER NOT NULL,
+  body            TEXT CHECK (length(body) <= 4000),
+  media_url       TEXT CHECK (length(media_url) <= 500),
+  CONSTRAINT pk_content              PRIMARY KEY (tidbit_id, position),
+  CONSTRAINT fk_content_tidbit       FOREIGN KEY (tidbit_id) REFERENCES tidbit(tidbit_id) ON DELETE CASCADE,
+  CONSTRAINT fk_content_content_type FOREIGN KEY (content_type_id) REFERENCES content_type(content_type_id),
+  CONSTRAINT ck_content_has_data     CHECK (body IS NOT NULL OR media_url IS NOT NULL)
+);
+
+CREATE TABLE comments (
+  comment_id INTEGER,
+  tidbit_id  INTEGER NOT NULL,
+  user_id    INTEGER NOT NULL,
+  body       TEXT NOT NULL CHECK (length(body) <= 4000),
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP NOT NULL,
+  CONSTRAINT pk_comments        PRIMARY KEY (comment_id),
+  CONSTRAINT fk_comments_tidbit FOREIGN KEY (tidbit_id) REFERENCES tidbit(tidbit_id),
+  CONSTRAINT fk_comments_user   FOREIGN KEY (user_id)   REFERENCES users(user_id)
+);
+
+CREATE TABLE reaction (
+  user_id    INTEGER NOT NULL,
+  tidbit_id  INTEGER NOT NULL,
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP NOT NULL,
+  CONSTRAINT pk_reaction        PRIMARY KEY (user_id, tidbit_id),
+  CONSTRAINT fk_reaction_user   FOREIGN KEY (user_id)   REFERENCES users(user_id),
+  CONSTRAINT fk_reaction_tidbit FOREIGN KEY (tidbit_id) REFERENCES tidbit(tidbit_id)
+);
+
+CREATE TABLE follow (
+  follower_id INTEGER NOT NULL,
+  followee_id INTEGER NOT NULL,
+  created_at  TEXT DEFAULT CURRENT_TIMESTAMP NOT NULL,
+  CONSTRAINT pk_follow          PRIMARY KEY (follower_id, followee_id),
+  CONSTRAINT fk_follow_follower FOREIGN KEY (follower_id) REFERENCES users(user_id),
+  CONSTRAINT fk_follow_followee FOREIGN KEY (followee_id) REFERENCES users(user_id),
+  CONSTRAINT ck_follow_no_self  CHECK (follower_id <> followee_id)
+);
+
+CREATE TABLE weekly_favorite (
+  favorite_id     INTEGER,
+  user_id         INTEGER NOT NULL,
+  category_id     INTEGER NOT NULL,
+  tidbit_id       INTEGER,
+  week_start_date TEXT NOT NULL,
+  note            TEXT CHECK (length(note) <= 200),
+  CONSTRAINT pk_weekly_favorite  PRIMARY KEY (favorite_id),
+  CONSTRAINT uq_wf_user_cat_week UNIQUE (user_id, category_id, week_start_date),
+  CONSTRAINT fk_wf_user          FOREIGN KEY (user_id)     REFERENCES users(user_id),
+  CONSTRAINT fk_wf_category      FOREIGN KEY (category_id) REFERENCES category(category_id),
+  CONSTRAINT fk_wf_tidbit        FOREIGN KEY (tidbit_id)   REFERENCES tidbit(tidbit_id)
+);
+</script>
+<script type="text/plain" id="seed">INSERT INTO users (username, email, display_name, bio) VALUES ('morgan', 'morgan@example.com', 'Morgan Lin', 'Coffee, playlists, and long walks.');
+INSERT INTO users (username, email, display_name, bio) VALUES ('leena',  'leena@example.com',  'Leena Fadul', 'Always cooking something.');
+INSERT INTO users (username, email, display_name, bio) VALUES ('leyla',  'leyla@example.com',  'Leyla Dickinson', 'Planning my next trip.');
+INSERT INTO users (username, email, display_name, bio) VALUES ('sam_r',  'sam@example.com',    'Sam Rivera', NULL);
+INSERT INTO content_type (type_name) VALUES ('text');
+INSERT INTO content_type (type_name) VALUES ('photo');
+INSERT INTO content_type (type_name) VALUES ('song');
+INSERT INTO content_type (type_name) VALUES ('link');
+INSERT INTO content_type (type_name) VALUES ('rating');
+INSERT INTO prompt (prompt_text, prompt_date) VALUES ('What song has been stuck in your head this week?', '2026-11-26');
+INSERT INTO prompt (prompt_text, prompt_date) VALUES ('Share something small that made you smile today.', '2026-11-30');
+INSERT INTO prompt (prompt_text, prompt_date) VALUES ('What is a meal that reminds you of home?', '2026-12-01');
+INSERT INTO prompt (prompt_text, prompt_date) VALUES ('Describe your perfect lazy afternoon.', '2026-12-02');
+INSERT INTO category (category_name) VALUES ('Music');
+INSERT INTO category (category_name) VALUES ('Food');
+INSERT INTO category (category_name) VALUES ('Travel');
+INSERT INTO category (category_name) VALUES ('Gratitude');
+INSERT INTO category (category_name) VALUES ('Books');
+INSERT INTO tidbit (user_id, prompt_id, category_id, tidbit_date, title, visibility, mood) VALUES (1, NULL, 1,    '2026-11-28', 'On repeat all day',            'public',    'energized');  -- 1
+INSERT INTO tidbit (user_id, prompt_id, category_id, tidbit_date, title, visibility, mood) VALUES (1, NULL, 2,    '2026-11-29', 'Best tacos in town',           'public',    'satisfied');  -- 2
+INSERT INTO tidbit (user_id, prompt_id, category_id, tidbit_date, title, visibility, mood) VALUES (1, 2,    4,    '2026-11-30', 'The barista drew a leaf',      'public',    'happy');      -- 3
+INSERT INTO tidbit (user_id, prompt_id, category_id, tidbit_date, title, visibility, mood) VALUES (1, 3,    2,    '2026-12-01', 'Grandma''s dumplings',         'public',    'nostalgic');  -- 4
+INSERT INTO tidbit (user_id, prompt_id, category_id, tidbit_date, title, visibility, mood) VALUES (1, 4,    NULL, '2026-12-02', 'Rainy afternoon in',           'followers', 'cozy');       -- 5
+INSERT INTO tidbit (user_id, prompt_id, category_id, tidbit_date, title, visibility, mood) VALUES (2, 1,    1,    '2026-11-26', 'Found this at a record store', 'public',    'excited');    -- 6
+INSERT INTO tidbit (user_id, prompt_id, category_id, tidbit_date, title, visibility, mood) VALUES (2, 3,    2,    '2026-12-01', 'Lentil soup like Mom makes',   'public',    'warm');       -- 7
+INSERT INTO tidbit (user_id, prompt_id, category_id, tidbit_date, title, visibility, mood) VALUES (2, 4,    5,    '2026-12-02', 'Nap, tea, repeat',             'private',   'sleepy');     -- 8
+INSERT INTO tidbit (user_id, prompt_id, category_id, tidbit_date, title, visibility, mood) VALUES (3, NULL, 3,    '2026-11-29', 'Booked flights to Lisbon',     'public',    'thrilled');   -- 9
+INSERT INTO tidbit (user_id, prompt_id, category_id, tidbit_date, title, visibility, mood) VALUES (3, 2,    1,    '2026-11-30', 'Humming this in class',        'followers', 'silly');      -- 10
+INSERT INTO tidbit (user_id, prompt_id, category_id, tidbit_date, title, visibility, mood) VALUES (4, NULL, 3,    '2026-12-01', 'Weekend hike',                 'followers', 'tired');      -- 11
+INSERT INTO tidbit (user_id, prompt_id, category_id, tidbit_date, title, visibility, mood) VALUES (4, 4,    4,    '2026-12-02', 'Library window seat',          'public',    'peaceful');   -- 12
+INSERT INTO content VALUES (1,  1, 3, 'Levitating - Dua Lipa', 'https://embed.music.apple.com/us/album/levitating/1538003494?i=1538003843');
+INSERT INTO content VALUES (1,  2, 1, 'Played it on the whole commute.', NULL);
+INSERT INTO content VALUES (2,  1, 2, 'Al pastor from the truck on 5th.', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/%28El_Flaco%29_Al_Pastor_Tacos.jpg/960px-%28El_Flaco%29_Al_Pastor_Tacos.jpg');
+INSERT INTO content VALUES (2,  2, 5, '5/5', NULL);
+INSERT INTO content VALUES (3,  1, 2, 'Small thing, big mood boost.', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Latte_art_at_Balzac%27s.jpg/960px-Latte_art_at_Balzac%27s.jpg');
+INSERT INTO content VALUES (4,  1, 2, NULL, 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Chinese_dumplings_%28Jiaozi%29_%282196005904%29.jpg/960px-Chinese_dumplings_%28Jiaozi%29_%282196005904%29.jpg');
+INSERT INTO content VALUES (4,  2, 1, 'Pork and chive, folded the way she taught me.', NULL);
+INSERT INTO content VALUES (4,  3, 5, '10/10', NULL);
+INSERT INTO content VALUES (5,  1, 2, 'Rain on the window, blanket on the couch.', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Raindrops_on_car_window_in_evening_sun.jpg/960px-Raindrops_on_car_window_in_evening_sun.jpg');
+INSERT INTO content VALUES (6,  1, 3, 'Here Comes the Sun - The Beatles', 'https://embed.music.apple.com/us/album/here-comes-the-sun/1441164426?i=1441164589');
+INSERT INTO content VALUES (6,  2, 1, 'Vinyl find of the year.', NULL);
+INSERT INTO content VALUES (7,  1, 2, 'With lemon, obviously.', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Lentil_soup_in_a_bowl.jpg/960px-Lentil_soup_in_a_bowl.jpg');
+INSERT INTO content VALUES (8,  1, 1, 'Did nothing. Loved it.', NULL);
+INSERT INTO content VALUES (9,  1, 2, 'Leaving in March!', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Tram_28_Lisbon_Portuguese.jpg/960px-Tram_28_Lisbon_Portuguese.jpg');
+INSERT INTO content VALUES (9,  2, 4, 'Things to see in Lisbon', 'https://en.wikipedia.org/wiki/Lisbon');
+INSERT INTO content VALUES (10, 1, 3, 'golden hour - JVKE', 'https://embed.music.apple.com/us/album/golden-hour/1640157064?i=1640157165');
+INSERT INTO content VALUES (11, 1, 2, 'Summit view.', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Sugarloaf_Mountain_southern_summit_view_with_tree.jpg/960px-Sugarloaf_Mountain_southern_summit_view_with_tree.jpg');
+INSERT INTO content VALUES (12, 1, 1, 'Snow outside, tea inside.', NULL);
+INSERT INTO follow (follower_id, followee_id) VALUES (1, 2);
+INSERT INTO follow (follower_id, followee_id) VALUES (1, 3);
+INSERT INTO follow (follower_id, followee_id) VALUES (2, 1);
+INSERT INTO follow (follower_id, followee_id) VALUES (3, 1);
+INSERT INTO follow (follower_id, followee_id) VALUES (4, 1);
+INSERT INTO follow (follower_id, followee_id) VALUES (4, 2);
+INSERT INTO comments (tidbit_id, user_id, body) VALUES (4,  2, 'These look amazing.');
+INSERT INTO comments (tidbit_id, user_id, body) VALUES (4,  3, 'Teach me!');
+INSERT INTO comments (tidbit_id, user_id, body) VALUES (4,  4, 'Recipe please.');
+INSERT INTO comments (tidbit_id, user_id, body) VALUES (6,  1, 'Jealous of this find.');
+INSERT INTO comments (tidbit_id, user_id, body) VALUES (6,  3, 'Which store?');
+INSERT INTO comments (tidbit_id, user_id, body) VALUES (2,  3, 'Need the address.');
+INSERT INTO comments (tidbit_id, user_id, body) VALUES (5,  2, 'Perfect weather for staying in.');
+INSERT INTO comments (tidbit_id, user_id, body) VALUES (9,  1, 'Bring me back a pastel de nata.');
+INSERT INTO comments (tidbit_id, user_id, body) VALUES (10, 1, 'Now it is stuck in my head too.');
+INSERT INTO reaction (user_id, tidbit_id) VALUES (2, 1);
+INSERT INTO reaction (user_id, tidbit_id) VALUES (3, 1);
+INSERT INTO reaction (user_id, tidbit_id) VALUES (4, 1);
+INSERT INTO reaction (user_id, tidbit_id) VALUES (2, 4);
+INSERT INTO reaction (user_id, tidbit_id) VALUES (3, 4);
+INSERT INTO reaction (user_id, tidbit_id) VALUES (4, 4);
+INSERT INTO reaction (user_id, tidbit_id) VALUES (1, 6);
+INSERT INTO reaction (user_id, tidbit_id) VALUES (4, 6);
+INSERT INTO reaction (user_id, tidbit_id) VALUES (3, 2);
+INSERT INTO reaction (user_id, tidbit_id) VALUES (2, 5);
+INSERT INTO reaction (user_id, tidbit_id) VALUES (1, 9);
+INSERT INTO reaction (user_id, tidbit_id) VALUES (1, 10);
+INSERT INTO reaction (user_id, tidbit_id) VALUES (1, 12);
+INSERT INTO weekly_favorite (user_id, category_id, tidbit_id, week_start_date, note) VALUES (1, 1, 1,    '2026-11-23', 'Could not stop playing this.');
+INSERT INTO weekly_favorite (user_id, category_id, tidbit_id, week_start_date, note) VALUES (1, 2, 4,    '2026-11-30', 'Tastes like home.');
+INSERT INTO weekly_favorite (user_id, category_id, tidbit_id, week_start_date, note) VALUES (2, 1, 6,    '2026-11-23', 'Best find of the month.');
+INSERT INTO weekly_favorite (user_id, category_id, tidbit_id, week_start_date, note) VALUES (2, 2, 7,    '2026-11-30', NULL);
+INSERT INTO weekly_favorite (user_id, category_id, tidbit_id, week_start_date, note) VALUES (3, 3, 9,    '2026-11-23', NULL);
+INSERT INTO weekly_favorite (user_id, category_id, tidbit_id, week_start_date, note) VALUES (1, 4, NULL, '2026-11-30', 'Just a good week overall.');
+</script>
+<script type="text/plain" id="oracle">-- users (Rules 1-3)
+CREATE TABLE users (
+    user_id      NUMBER(5) GENERATED BY DEFAULT ON NULL AS IDENTITY,
+    username     VARCHAR2(30 CHAR)   NOT NULL,
+    email        VARCHAR2(255)       NOT NULL,
+    display_name VARCHAR2(60 CHAR)   NOT NULL,
+    bio          VARCHAR2(4000 CHAR),
+    avatar_url   VARCHAR2(500),
+    created_at   TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL,
+    CONSTRAINT pk_users          PRIMARY KEY (user_id),
+    CONSTRAINT uq_users_username UNIQUE (username),
+    CONSTRAINT uq_users_email    UNIQUE (email)
+);
+
+-- content_type (lookup table for content blocks)
+CREATE TABLE content_type (
+    content_type_id NUMBER(3) GENERATED BY DEFAULT ON NULL AS IDENTITY,
+    type_name       VARCHAR2(30 CHAR) NOT NULL,
+    CONSTRAINT pk_content_type      PRIMARY KEY (content_type_id),
+    CONSTRAINT uq_content_type_name UNIQUE (type_name)
+);
+
+-- prompt (Rules 17-18)
+CREATE TABLE prompt (
+    prompt_id   NUMBER(5) GENERATED BY DEFAULT ON NULL AS IDENTITY,
+    prompt_text VARCHAR2(200 CHAR) NOT NULL,
+    prompt_date DATE               NOT NULL,
+    CONSTRAINT pk_prompt      PRIMARY KEY (prompt_id),
+    CONSTRAINT uq_prompt_date UNIQUE (prompt_date)
+);
+
+-- category (Rules 19-20)
+CREATE TABLE category (
+    category_id   NUMBER(5) GENERATED BY DEFAULT ON NULL AS IDENTITY,
+    category_name VARCHAR2(30 CHAR) NOT NULL,
+    CONSTRAINT pk_category      PRIMARY KEY (category_id),
+    CONSTRAINT uq_category_name UNIQUE (category_name)
+);
+
+-- tidbit (Rules 7-11)
+CREATE TABLE tidbit (
+    tidbit_id   NUMBER(10) GENERATED BY DEFAULT ON NULL AS IDENTITY,
+    user_id     NUMBER(5)          NOT NULL,
+    prompt_id   NUMBER(5),
+    category_id NUMBER(5),
+    tidbit_date DATE               NOT NULL,
+    title       VARCHAR2(120 CHAR) NOT NULL,
+    visibility  VARCHAR2(20)       DEFAULT 'public' NOT NULL,
+    mood        VARCHAR2(30 CHAR),
+    created_at  TIMESTAMP          DEFAULT SYSTIMESTAMP NOT NULL,
+    updated_at  TIMESTAMP,
+    CONSTRAINT pk_tidbit            PRIMARY KEY (tidbit_id),
+    CONSTRAINT uq_tidbit_user_day   UNIQUE (user_id, tidbit_date),
+    CONSTRAINT fk_tidbit_user       FOREIGN KEY (user_id)     REFERENCES users(user_id),
+    CONSTRAINT fk_tidbit_prompt     FOREIGN KEY (prompt_id)   REFERENCES prompt(prompt_id),
+    CONSTRAINT fk_tidbit_category   FOREIGN KEY (category_id) REFERENCES category(category_id),
+    CONSTRAINT ck_tidbit_visibility CHECK (visibility IN ('public', 'followers', 'private'))
+);
+
+-- content: weak entity, key = (tidbit_id, position) (Rules 12-16)
+CREATE TABLE content (
+    tidbit_id       NUMBER(10) NOT NULL,
+    position        NUMBER(4)  NOT NULL,
+    content_type_id NUMBER(3)  NOT NULL,
+    body            VARCHAR2(4000 CHAR),
+    media_url       VARCHAR2(500),
+    CONSTRAINT pk_content              PRIMARY KEY (tidbit_id, position),
+    CONSTRAINT fk_content_tidbit       FOREIGN KEY (tidbit_id)
+                                       REFERENCES tidbit(tidbit_id) ON DELETE CASCADE,
+    CONSTRAINT fk_content_content_type FOREIGN KEY (content_type_id)
+                                       REFERENCES content_type(content_type_id),
+    CONSTRAINT ck_content_has_data     CHECK (body IS NOT NULL OR media_url IS NOT NULL)
+);
+
+-- comments: a user may comment on the same tidbit more than once (Rule 21)
+CREATE TABLE comments (
+    comment_id  NUMBER(10) GENERATED BY DEFAULT ON NULL AS IDENTITY,
+    tidbit_id   NUMBER(10)          NOT NULL,
+    user_id     NUMBER(5)           NOT NULL,
+    body        VARCHAR2(4000 CHAR) NOT NULL,
+    created_at  TIMESTAMP           DEFAULT SYSTIMESTAMP NOT NULL,
+    CONSTRAINT pk_comments        PRIMARY KEY (comment_id),
+    CONSTRAINT fk_comments_tidbit FOREIGN KEY (tidbit_id) REFERENCES tidbit(tidbit_id),
+    CONSTRAINT fk_comments_user   FOREIGN KEY (user_id)   REFERENCES users(user_id)
+);
+
+-- reaction: composite PK = one reaction per user per tidbit (Rule 22)
+CREATE TABLE reaction (
+    user_id    NUMBER(5)  NOT NULL,
+    tidbit_id  NUMBER(10) NOT NULL,
+    created_at TIMESTAMP  DEFAULT SYSTIMESTAMP NOT NULL,
+    CONSTRAINT pk_reaction        PRIMARY KEY (user_id, tidbit_id),
+    CONSTRAINT fk_reaction_user   FOREIGN KEY (user_id)   REFERENCES users(user_id),
+    CONSTRAINT fk_reaction_tidbit FOREIGN KEY (tidbit_id) REFERENCES tidbit(tidbit_id)
+);
+
+-- follow: composite PK = no duplicate follows; CHECK = no self-follow (Rules 4-6)
+CREATE TABLE follow (
+    follower_id NUMBER(5) NOT NULL,
+    followee_id NUMBER(5) NOT NULL,
+    created_at  TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL,
+    CONSTRAINT pk_follow          PRIMARY KEY (follower_id, followee_id),
+    CONSTRAINT fk_follow_follower FOREIGN KEY (follower_id) REFERENCES users(user_id),
+    CONSTRAINT fk_follow_followee FOREIGN KEY (followee_id) REFERENCES users(user_id),
+    CONSTRAINT ck_follow_no_self  CHECK (follower_id <> followee_id)
+);
+
+-- weekly_favorite: one per user per category per week (Rules 24-26)
+CREATE TABLE weekly_favorite (
+    favorite_id     NUMBER(10) GENERATED BY DEFAULT ON NULL AS IDENTITY,
+    user_id         NUMBER(5)  NOT NULL,
+    category_id     NUMBER(5)  NOT NULL,
+    tidbit_id       NUMBER(10),
+    week_start_date DATE       NOT NULL,
+    note            VARCHAR2(200 CHAR),
+    CONSTRAINT pk_weekly_favorite  PRIMARY KEY (favorite_id),
+    CONSTRAINT uq_wf_user_cat_week UNIQUE (user_id, category_id, week_start_date),
+    CONSTRAINT fk_wf_user          FOREIGN KEY (user_id)     REFERENCES users(user_id),
+    CONSTRAINT fk_wf_category      FOREIGN KEY (category_id) REFERENCES category(category_id),
+    CONSTRAINT fk_wf_tidbit        FOREIGN KEY (tidbit_id)   REFERENCES tidbit(tidbit_id)
+);</script>
+<script type="application/json" id="queries">[{"label": "Q1", "group": "Journaling", "title": "Today's daily prompt", "desc": "Retrieves the prompt for one date. Each date has at most one prompt (UNIQUE prompt_date), so this returns zero or one row.", "oracle": "WHERE prompt_date = TRUNC(SYSDATE)", "sql": "SELECT prompt_date, prompt_text\nFROM prompt\nWHERE prompt_date = '2026-12-02';"}, {"label": "Q5", "group": "Journaling", "title": "Journaling streaks", "desc": "Longest and current run of consecutive journaling days per user: the derived attribute streak_count. Consecutive dates minus their row number give the same value, so each run of days becomes one group (the gaps-and-islands technique).", "oracle": "tidbit_date - ROW_NUMBER() OVER (...) and NVL(...)", "sql": "SELECT username,\n       MAX(streak_len) AS longest_streak,\n       COALESCE(MAX(CASE WHEN streak_end >= '2026-12-01' THEN streak_len END), 0) AS current_streak\nFROM (\n    SELECT u.username, MAX(g.tidbit_date) AS streak_end, COUNT(*) AS streak_len\n    FROM (\n        SELECT user_id, tidbit_date,\n               julianday(tidbit_date) - ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY tidbit_date) AS grp\n        FROM tidbit\n    ) g\n    JOIN users u ON u.user_id = g.user_id\n    GROUP BY u.username, g.grp\n) streaks\nGROUP BY username\nORDER BY current_streak DESC, longest_streak DESC;"}, {"label": "Q8", "group": "Journaling", "title": "A tidbit with its content blocks", "desc": "Retrieves the weak entity CONTENT for one tidbit, in order. A block is identified by its tidbit plus its position, so ordering by position rebuilds the post.", "sql": "SELECT t.title, c.position, ct.type_name, c.body, c.media_url\nFROM tidbit t\nJOIN content c       ON c.tidbit_id = t.tidbit_id\nJOIN content_type ct ON ct.content_type_id = c.content_type_id\nWHERE t.tidbit_id = 4\nORDER BY c.position;"}, {"label": "Q9", "group": "Discovery", "title": "Feed for one user", "desc": "What Leyla (user 3) is allowed to see: public tidbits, her own, and followers-only tidbits from people she follows. This is the same visibility rule the Home and Explore pages use.", "sql": "SELECT t.tidbit_date, u.username AS author, t.title, t.visibility\nFROM tidbit t\nJOIN users u ON t.user_id = u.user_id\nWHERE t.user_id = 3\n   OR t.visibility = 'public'\n   OR (t.visibility = 'followers'\n       AND t.user_id IN (SELECT followee_id FROM follow WHERE follower_id = 3))\nORDER BY t.tidbit_date DESC, u.username;"}, {"label": "Q2", "group": "Discovery", "title": "Public tidbits in a category", "desc": "Search: a join between tidbit and category, filtered to public posts in Music.", "sql": "SELECT t.title, t.tidbit_date\nFROM tidbit t\nJOIN category c ON t.category_id = c.category_id\nWHERE c.category_name = 'Music'\n  AND t.visibility = 'public'\nORDER BY t.tidbit_date;"}, {"label": "Q4", "group": "Discovery", "title": "Most popular categories", "desc": "Tidbits per category. The LEFT JOIN keeps categories with no tidbits, and COUNT(t.tidbit_id) counts them as 0.", "sql": "SELECT c.category_name, COUNT(t.tidbit_id) AS tidbit_count\nFROM category c\nLEFT JOIN tidbit t ON c.category_id = t.category_id\nGROUP BY c.category_id, c.category_name\nORDER BY tidbit_count DESC, c.category_name;"}, {"label": "Q6", "group": "Social & engagement", "title": "Most-commented tidbits", "desc": "Top 3 tidbits by number of comments, keeping ties. Aggregation with GROUP BY plus ranking.", "oracle": "ORDER BY comment_count DESC FETCH FIRST 3 ROWS WITH TIES", "sql": "SELECT title, author, comment_count\nFROM (\n    SELECT t.title, u.username AS author, COUNT(*) AS comment_count,\n           RANK() OVER (ORDER BY COUNT(*) DESC) AS rnk\n    FROM comments cm\n    JOIN tidbit t ON cm.tidbit_id = t.tidbit_id\n    JOIN users u  ON t.user_id = u.user_id\n    GROUP BY t.tidbit_id, t.title, u.username\n)\nWHERE rnk <= 3\nORDER BY comment_count DESC;"}, {"label": "Q7a", "group": "Social & engagement", "title": "Reaction and comment counts", "desc": "The derived attributes reaction_count and comment_count, calculated with correlated subqueries instead of being stored.", "sql": "SELECT t.title,\n       (SELECT COUNT(*) FROM reaction r WHERE r.tidbit_id = t.tidbit_id) AS reaction_count,\n       (SELECT COUNT(*) FROM comments c WHERE c.tidbit_id = t.tidbit_id) AS comment_count\nFROM tidbit t\nORDER BY reaction_count DESC, comment_count DESC, t.title;"}, {"label": "Q7b", "group": "Social & engagement", "title": "Follower counts", "desc": "The derived attribute follower_count. FOLLOW is a many-to-many relationship from users to users, so one table answers both directions.", "sql": "SELECT u.username,\n       (SELECT COUNT(*) FROM follow f WHERE f.followee_id = u.user_id) AS follower_count,\n       (SELECT COUNT(*) FROM follow f WHERE f.follower_id = u.user_id) AS following_count\nFROM users u\nORDER BY follower_count DESC, u.username;"}, {"label": "Q3", "group": "Favorites & media", "title": "Weekly favorites for one user", "desc": "Morgan's weekly favorites with the featured tidbit. The LEFT JOIN keeps a favorite that does not point to a tidbit (tidbit_id is optional).", "sql": "SELECT wf.week_start_date, c.category_name, t.title AS featured_tidbit, wf.note\nFROM weekly_favorite wf\nJOIN users u       ON wf.user_id = u.user_id\nJOIN category c    ON wf.category_id = c.category_id\nLEFT JOIN tidbit t ON wf.tidbit_id = t.tidbit_id\nWHERE u.username = 'morgan'\nORDER BY wf.week_start_date DESC, c.category_name;"}, {"label": "Q10", "group": "Favorites & media", "title": "Photos and songs in the database", "desc": "Every photo and song block with the link stored in content.media_url. These are the links the app turns into photos and players.", "sql": "SELECT t.title, u.username AS author, ct.type_name, c.body, c.media_url\nFROM content c\nJOIN content_type ct ON ct.content_type_id = c.content_type_id\nJOIN tidbit t        ON t.tidbit_id = c.tidbit_id\nJOIN users u         ON u.user_id = t.user_id\nWHERE ct.type_name IN ('photo', 'song')\nORDER BY ct.type_name, t.tidbit_id;"}]</script>
+<script type="application/json" id="rulesdata">[{"kind": "Primary key", "name": "pk_users", "table": "users", "rule": "Every user has a unique ID (Rule 1).", "valid": "INSERT INTO users (username, email, display_name) VALUES ('river_demo', 'river@example.com', 'River Demo');", "invalid": "INSERT INTO users (user_id, username, email, display_name) VALUES (1, 'dup_id', 'dup@example.com', 'Duplicate ID');", "why": "user_id 1 already belongs to Morgan, and a primary key value can only appear once."}, {"kind": "Unique", "name": "uq_users_username", "table": "users", "rule": "Usernames are unique (Rule 1).", "valid": "INSERT INTO users (username, email, display_name) VALUES ('june_demo', 'june@example.com', 'June');", "invalid": "INSERT INTO users (username, email, display_name) VALUES ('morgan', 'someone@example.com', 'Copycat');", "why": "The username 'morgan' is taken."}, {"kind": "Not null", "name": "display_name NOT NULL", "table": "users", "rule": "Every user has a display name (Rule 2).", "valid": "INSERT INTO users (username, email, display_name) VALUES ('ana_demo', 'ana@example.com', 'Ana');", "invalid": "INSERT INTO users (username, email) VALUES ('nameless', 'nameless@example.com');", "why": "display_name is required, and this row leaves it empty."}, {"kind": "Foreign key", "name": "fk_tidbit_user", "table": "tidbit", "rule": "Each tidbit belongs to exactly one existing user (Rule 7).", "valid": "INSERT INTO tidbit (user_id, tidbit_date, title) VALUES (2, '2027-01-15', 'New year walk');", "invalid": "INSERT INTO tidbit (user_id, tidbit_date, title) VALUES (99, '2027-01-15', 'Ghost post');", "why": "There is no user 99 for the tidbit to belong to."}, {"kind": "Unique", "name": "uq_tidbit_user_day", "table": "tidbit", "rule": "A user can post at most one tidbit per day (Rules 7 and 11).", "valid": "INSERT INTO tidbit (user_id, tidbit_date, title) VALUES (4, '2027-01-15', 'Fresh start');", "invalid": "INSERT INTO tidbit (user_id, tidbit_date, title) VALUES (1, '2026-12-02', 'Second post today');", "why": "Morgan already posted on Dec 2, and (user_id, tidbit_date) must be unique."}, {"kind": "Not null", "name": "title NOT NULL", "table": "tidbit", "rule": "Every tidbit has a title (Rule 8).", "valid": "INSERT INTO tidbit (user_id, tidbit_date, title) VALUES (3, '2027-01-15', 'Packing day');", "invalid": "INSERT INTO tidbit (user_id, tidbit_date) VALUES (3, '2027-01-16');", "why": "The title column is required."}, {"kind": "Check", "name": "ck_tidbit_visibility", "table": "tidbit", "rule": "Visibility is public, followers or private (Rule 8).", "valid": "INSERT INTO tidbit (user_id, tidbit_date, title, visibility) VALUES (2, '2027-01-16', 'Friends only', 'followers');", "invalid": "INSERT INTO tidbit (user_id, tidbit_date, title, visibility) VALUES (2, '2027-01-17', 'Oops', 'everyone');", "why": "'everyone' is not one of the three allowed values."}, {"kind": "Primary key", "name": "pk_content", "table": "content", "rule": "No two blocks in one tidbit share a position (Rules 14 and 16).", "valid": "INSERT INTO content VALUES (4, 4, 1, 'One more note', NULL);", "invalid": "INSERT INTO content VALUES (4, 1, 1, 'Same position', NULL);", "why": "Tidbit 4 already has a block at position 1. The key is (tidbit_id, position)."}, {"kind": "Check", "name": "ck_content_has_data", "table": "content", "rule": "A block holds text, a link, or both (Rule 15).", "valid": "INSERT INTO content VALUES (4, 5, 4, NULL, 'https://en.wikipedia.org/wiki/Jiaozi');", "invalid": "INSERT INTO content (tidbit_id, position, content_type_id) VALUES (4, 6, 1);", "why": "Both body and media_url are empty."}, {"kind": "Foreign key", "name": "fk_content_tidbit", "table": "content", "rule": "A content block cannot exist without its tidbit (Rule 13).", "valid": "INSERT INTO content VALUES (2, 3, 1, 'Extra note', NULL);", "invalid": "INSERT INTO content VALUES (999, 1, 1, 'Orphan block', NULL);", "why": "Tidbit 999 does not exist, so the block would have no owner."}, {"kind": "Referential action", "name": "ON DELETE CASCADE", "table": "content", "rule": "Deleting a tidbit deletes its content blocks (Rule 13).", "valid": "DELETE FROM tidbit WHERE tidbit_id = 3;", "check": "SELECT COUNT(*) AS blocks_left FROM content WHERE tidbit_id = 3;", "invalid": "DELETE FROM tidbit WHERE tidbit_id = 4;", "why": "Tidbit 3's block is removed with it. Tidbit 4 has comments, and fk_comments_tidbit has no cascade, so the database refuses to orphan them."}, {"kind": "Check", "name": "ck_follow_no_self", "table": "follow", "rule": "Users cannot follow themselves (Rule 5).", "valid": "INSERT INTO follow (follower_id, followee_id) VALUES (3, 4);", "invalid": "INSERT INTO follow (follower_id, followee_id) VALUES (2, 2);", "why": "follower_id and followee_id are the same person."}, {"kind": "Primary key", "name": "pk_follow", "table": "follow", "rule": "Users cannot follow the same account twice (Rule 5).", "valid": "INSERT INTO follow (follower_id, followee_id) VALUES (2, 3);", "invalid": "INSERT INTO follow (follower_id, followee_id) VALUES (1, 2);", "why": "Morgan already follows Leena, and (follower_id, followee_id) is the key."}, {"kind": "Primary key", "name": "pk_reaction", "table": "reaction", "rule": "One reaction per user per tidbit (Rule 22).", "valid": "INSERT INTO reaction (user_id, tidbit_id) VALUES (4, 9);", "invalid": "INSERT INTO reaction (user_id, tidbit_id) VALUES (2, 1);", "why": "Leena already reacted to tidbit 1."}, {"kind": "Foreign key", "name": "fk_comments_user", "table": "comments", "rule": "Every comment belongs to an existing user (Rule 21).", "valid": "INSERT INTO comments (tidbit_id, user_id, body) VALUES (7, 1, 'Recipe please!');", "invalid": "INSERT INTO comments (tidbit_id, user_id, body) VALUES (7, 99, 'Who am I?');", "why": "There is no user 99."}, {"kind": "Not null", "name": "body NOT NULL", "table": "comments", "rule": "A comment has text (Rule 21).", "valid": "INSERT INTO comments (tidbit_id, user_id, body) VALUES (7, 3, 'Looks cozy.');", "invalid": "INSERT INTO comments (tidbit_id, user_id) VALUES (7, 3);", "why": "The comment body is required."}, {"kind": "Unique", "name": "uq_prompt_date", "table": "prompt", "rule": "At most one prompt per date (Rule 17).", "valid": "INSERT INTO prompt (prompt_text, prompt_date) VALUES ('What made you laugh today?', '2027-01-01');", "invalid": "INSERT INTO prompt (prompt_text, prompt_date) VALUES ('A second prompt', '2026-12-01');", "why": "Dec 1 already has a prompt."}, {"kind": "Unique", "name": "uq_category_name", "table": "category", "rule": "Category names are unique (Rule 19).", "valid": "INSERT INTO category (category_name) VALUES ('Poetry');", "invalid": "INSERT INTO category (category_name) VALUES ('Music');", "why": "Music already exists."}, {"kind": "Unique", "name": "uq_wf_user_cat_week", "table": "weekly_favorite", "rule": "One favorite per user, per category, per week (Rule 26).", "valid": "INSERT INTO weekly_favorite (user_id, category_id, tidbit_id, week_start_date, note) VALUES (4, 3, 11, '2026-11-30', 'Best view');", "invalid": "INSERT INTO weekly_favorite (user_id, category_id, week_start_date) VALUES (1, 1, '2026-11-23');", "why": "Morgan already picked a Music favorite for the week of Nov 23."}, {"kind": "Foreign key", "name": "fk_wf_category", "table": "weekly_favorite", "rule": "A weekly favorite belongs to an existing category (Rule 24).", "valid": "INSERT INTO weekly_favorite (user_id, category_id, week_start_date) VALUES (3, 5, '2026-11-30');", "invalid": "INSERT INTO weekly_favorite (user_id, category_id, week_start_date) VALUES (3, 99, '2026-11-30');", "why": "Category 99 does not exist."}]</script>
+<script src="https://cdn.jsdelivr.net/npm/sql.js@1.16.0/dist/sql-asm.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SCHEMA = $('#schema').textContent, SEED = $('#seed').textContent, ORACLE = $('#oracle').textContent;
+const QUERIES = JSON.parse($('#queries').textContent), RULES = JSON.parse($('#rulesdata').textContent);
+const TABLES = ['users','tidbit','content','content_type','prompt','category','comments','reaction','follow','weekly_favorite'];
+const ABOUT = {users:'People who journal on Tidbits.',tidbit:'One small moment: a dated entry with a title, mood and visibility.',content:'The ordered blocks inside a tidbit (weak entity: identified by tidbit + position).',
+  content_type:'Lookup table of block kinds: text, photo, song, link, rating.',prompt:'The daily prompt; at most one per date.',category:'Topics a tidbit or weekly favorite can belong to.',
+  comments:'Comments on tidbits; a user may comment more than once.',reaction:'One heart per user per tidbit (M:N between users and tidbits).',follow:'Who follows whom (M:N from users to users).',
+  weekly_favorite:"A user's pick for a category in a given week, optionally featuring a tidbit."};
+const MOODS = {amused:'😆',bored:'😐',calm:'🧘',content:'🙂',cozy:'🧸',curious:'🤔',energized:'⚡',excited:'🤩',grateful:'🙏',happy:'😊',loved:'🥰',nostalgic:'🥹',
+  organized:'📋',peaceful:'😌',proud:'😎',relaxed:'🌿',sad:'😢',satisfied:'😋',silly:'🤪',sleepy:'😴',stressed:'😫',thrilled:'🥳',tired:'😮‍💨',warm:'☕'};
+const CREDITS = {'Al_Pastor_Tacos':'City Foodsters, CC BY 2.0','Latte_art_at_Balzac':'Linda N., CC BY 2.0','Chinese_dumplings':'David Pursehouse, CC BY 2.0',
+  'Raindrops_on_car_window':'Kevin Kandlbinder, CC BY 4.0','Lentil_soup_in_a_bowl':'Dmitry Bagrov, CC BY-SA 4.0','Tram_28_Lisbon':'Ввласенко, CC BY-SA 4.0','Sugarloaf_Mountain':'Daniel Case, CC BY-SA 3.0'};
+const AVC = ['#cdbeeb','#efcace','#f6e3a1','#c8d7bb','#f3d9b8','#d9cbe0'];
+const ACC = ['var(--lav)','var(--pink)','var(--butter)','var(--sage)'];
+const credit = u => { const k = Object.keys(CREDITS).find(k => u.includes(k)); return k ? 'Photo: ' + CREDITS[k] + ' · Wikimedia Commons' : ''; };
+const initials = n => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const av = u => `<span class="av" style="background:${AVC[(u.user_id - 1) % AVC.length]}">${esc(initials(u.display_name))}</span>`;
+const pad = n => String(n).padStart(2, '0');
+const isoLocal = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const TODAY = isoLocal(new Date());
+const nice = s => new Date(s + 'T12:00:00').toLocaleDateString(undefined, {month: 'short', day: 'numeric'});
+const monday = s => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return isoLocal(d); };
+
+let db, SQL, me = 1, profileId = null, exploreCat = 'all', tableSel = 'tidbit', querySel = 0, ruleKind = 'All', remoteOK = false, blobs = [], freshId = null;
+const ruleState = {};
+
+/* ---------- database helpers ---------- */
+function rows(sql, p = []) { const st = db.prepare(sql); st.bind(p); const out = []; while (st.step()) out.push(st.getAsObject()); st.free(); return out; }
+const one = (sql, p) => rows(sql, p)[0];
+const lit = v => v === null || v === undefined ? 'NULL' : typeof v === 'number' ? String(v) : "'" + String(v).replace(/'/g, "''") + "'";
+let log = [];
+function exec(sql, p = []) { db.run(sql, p); let i = 0; log.push(sql.replace(/\?/g, () => lit(p[i++])) + ';'); }
+const RULEMAP = [
+  [/uq_tidbit_user_day|tidbit\.user_id, tidbit\.tidbit_date/, 'You already wrote a tidbit for that day. One per day (Rule 7).'],
+  [/ck_tidbit_visibility/, 'Visibility must be public, followers or private (Rule 8).'],
+  [/NOT NULL constraint failed: tidbit\.title/, 'Every tidbit needs a title (Rule 8).'],
+  [/ck_content_has_data/, 'A content block needs text, a link, or both (Rule 15).'],
+  [/content\.tidbit_id, content\.position/, 'Two blocks in one tidbit cannot share a position (Rule 14).'],
+  [/ck_follow_no_self/, 'You cannot follow yourself (Rule 5).'],
+  [/follow\.follower_id, follow\.followee_id/, 'You already follow this person (Rule 5).'],
+  [/reaction\.user_id, reaction\.tidbit_id/, 'One reaction per person per tidbit (Rule 22).'],
+  [/weekly_favorite\.user_id, weekly_favorite\.category_id/, 'You already picked a favorite in that category for that week (Rule 26).'],
+  [/users\.username/, 'That username is taken (Rule 1).'], [/users\.email/, 'That email is already used (Rule 1).'],
+  [/prompt\.prompt_date/, 'That date already has a prompt (Rule 17).'], [/category\.category_name/, 'That category already exists (Rule 19).'],
+  [/NOT NULL constraint failed: users\.display_name/, 'A display name is required (Rule 2).'],
+  [/NOT NULL constraint failed/, 'A required field is empty (NOT NULL).'],
+  [/PRIMARY KEY|UNIQUE constraint failed: users\.user_id/, 'That ID is already taken (primary key).'],
+  [/FOREIGN KEY/, 'It points to a row that does not exist, or other rows still depend on it (foreign key).'],
+  [/length\(/, 'Too long for that column.']];
+const explain = m => (RULEMAP.find(([re]) => re.test(m)) || [, 'The database refused it.'])[1];
+function tx(fn, okMsg) {
+  log = []; db.run('SAVEPOINT a');
+  try { const r = fn(); db.run('RELEASE a'); if (okMsg) toast(okMsg, log); return {ok: true, r}; }
+  catch (e) { db.run('ROLLBACK TO a'); db.run('RELEASE a'); return {ok: false, msg: explain(e.message), raw: e.message}; }
+}
+let tt;
+function toast(text, sqls) {
+  const el = $('#toast');
+  el.innerHTML = esc(text) + (sqls && sqls.length ? `<details><summary>Saved to the database · see SQL</summary><code>${esc(sqls.join('\n'))}</code></details>` : '');
+  el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 4200);
+}
+const visible = a => `(${a}.user_id = $me OR ${a}.visibility = 'public' OR (${a}.visibility = 'followers' AND ${a}.user_id IN (SELECT followee_id FROM follow WHERE follower_id = $me)))`;
+
+/* ---------- tidbit cards ---------- */
+function tidbits(where, params = {}) {
+  return rows(`SELECT t.*, u.display_name, u.username, c.category_name, p.prompt_text,
+      (SELECT COUNT(*) FROM reaction r WHERE r.tidbit_id = t.tidbit_id) AS reacts,
+      (SELECT COUNT(*) FROM comments cm WHERE cm.tidbit_id = t.tidbit_id) AS ncm,
+      EXISTS (SELECT 1 FROM reaction r WHERE r.tidbit_id = t.tidbit_id AND r.user_id = $me) AS mine,
+      EXISTS (SELECT 1 FROM weekly_favorite w WHERE w.tidbit_id = t.tidbit_id AND w.user_id = $me) AS faved
+    FROM tidbit t JOIN users u ON u.user_id = t.user_id
+    LEFT JOIN category c ON c.category_id = t.category_id LEFT JOIN prompt p ON p.prompt_id = t.prompt_id
+    WHERE ${visible('t')} AND (${where})
+    ORDER BY t.tidbit_date DESC, t.tidbit_id DESC`, Object.assign({$me: me}, params));
+}
+function block(b, t) {
+  const url = b.media_url || '', up = url.startsWith('blob:'), web = /^https:\/\//.test(url);
+  if (b.type_name === 'photo' && (up || (web && remoteOK)))
+    return `<figure class="photo"><img src="${esc(url)}" alt="${esc(b.body || t.title)}" loading="lazy">${b.body ? `<figcaption>${esc(b.body)}</figcaption>` : ''}${credit(url) ? `<div class="credit">${esc(credit(url))}</div>` : ''}</figure>`;
+  if (b.type_name === 'photo' && web)
+    return `<p class="blk">${b.body ? `<span class="txt">${esc(b.body)}</span><br>` : ''}<a class="linkcard" href="${esc(url)}" target="_blank" rel="noopener">📷 View photo</a></p>`;
+  if (b.type_name === 'song' && up) return `<div class="blk"><span class="k">song</span>${esc(b.body)}<audio controls preload="metadata" src="${esc(url)}" style="display:block;width:100%;margin-top:6px"></audio></div>`;
+  if (b.type_name === 'song' && /^https:\/\/embed\.music\.apple\.com\//.test(url)) return remoteOK
+    ? `<div class="blk song"><iframe title="${esc(b.body || 'Apple Music player')}" allow="autoplay *; encrypted-media *; clipboard-write" loading="lazy"
+        sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="${esc(url)}"></iframe></div>`
+    : `<p class="blk"><a class="linkcard" href="${esc(url.replace('embed.music.apple.com', 'music.apple.com'))}" target="_blank" rel="noopener">♫ ${esc(b.body || 'Listen on Apple Music')}</a></p>`;
+  if (b.type_name === 'rating') {
+    const m = /^(\d+)\s*\/\s*(\d+)$/.exec(b.body || '');
+    if (m && +m[2] > 0 && +m[2] <= 10) { const s = Math.round(+m[1] / +m[2] * 5); return `<p class="blk"><span class="rating" aria-label="${esc(b.body)}">${'★'.repeat(s)}${'☆'.repeat(5 - s)}</span> <span class="k">${esc(b.body)}</span></p>`; }
+  }
+  if (b.type_name === 'link' && url) return `<p class="blk"><a class="linkcard" href="${esc(url)}" target="_blank" rel="noopener">🔗 ${esc(b.body || url)}</a></p>`;
+  return `<p class="txt">${esc(b.body)}${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a>` : ''}</p>`;
+}
+function card(t) {
+  const blocks = rows('SELECT c.*, ct.type_name FROM content c JOIN content_type ct ON ct.content_type_id = c.content_type_id WHERE c.tidbit_id = ? ORDER BY c.position', [t.tidbit_id]);
+  const cm = rows('SELECT c.body, u.display_name, u.user_id FROM comments c JOIN users u ON u.user_id = c.user_id WHERE c.tidbit_id = ? ORDER BY c.comment_id', [t.tidbit_id]);
+  const vis = t.visibility === 'private' ? '🔒 Private' : t.visibility === 'followers' ? '👥 Followers' : '';
+  const own = t.user_id === me;
+  return `<article class="tb${t.tidbit_id === freshId ? ' new' : ''}" style="--accent:${ACC[t.tidbit_id % ACC.length]}">
+    <div class="tb-h"><button class="who" type="button" data-act="user" data-id="${t.user_id}">${av(t)}<span><b>${esc(t.display_name)}</b><small>@${esc(t.username)} · ${esc(nice(t.tidbit_date))}</small></span></button><span class="vis">${vis}</span></div>
+    <h3>${esc(t.title)}</h3>
+    ${t.prompt_text ? `<p class="prompt-line">answering “${esc(t.prompt_text)}”</p>` : ''}
+    ${blocks.map(b => block(b, t)).join('')}
+    <div class="tags">${t.mood ? `<span class="mood"><i>${MOODS[t.mood.toLowerCase()] || '💭'}</i>feeling ${esc(t.mood)}</span>` : ''}${t.category_name ? `<span class="tag">${esc(t.category_name)}</span>` : ''}</div>
+    <div class="acts">
+      <button type="button" data-act="react" data-id="${t.tidbit_id}" class="${t.mine ? 'on' : ''}" aria-pressed="${t.mine ? 'true' : 'false'}">${t.mine ? '♥' : '♡'} ${t.reacts}</button>
+      <button type="button" data-act="cmt" data-id="${t.tidbit_id}">💬 ${t.ncm}</button>
+      <button type="button" data-act="fav" data-id="${t.tidbit_id}" class="${t.faved ? 'fav-on' : ''}">${t.faved ? '★ Favorited' : '☆ Favorite'}</button>
+      <span class="spacer"></span>${own ? `<button type="button" class="soft" data-act="del" data-id="${t.tidbit_id}">Delete</button>` : ''}
+    </div>
+    <div class="fslot" data-f="${t.tidbit_id}"></div>
+    <div class="cmts" data-c="${t.tidbit_id}" ${cm.length ? '' : 'hidden'}>${cm.map(c => `<p><b>${esc(c.display_name)}</b> ${esc(c.body)}</p>`).join('')}
+      <form class="cform" data-form="cmt" data-id="${t.tidbit_id}"><input aria-label="Write a comment" placeholder="Say something kind…" maxlength="4000"><button type="submit">Post</button></form></div>
+    <div class="msg" data-m="${t.tidbit_id}"></div>
+  </article>`;
+}
+const feedHTML = (list, empty) => list.length ? list.map(card).join('') : `<div class="empty">${empty}</div>`;
+
+/* ---------- compose ---------- */
+function composeHTML(id) {
+  const prompts = rows('SELECT * FROM prompt ORDER BY prompt_date DESC'), cats = rows('SELECT * FROM category ORDER BY category_name');
+  const todayP = prompts.find(p => p.prompt_date === TODAY);
+  return `<details class="compose" id="${id}"><summary>${av(one('SELECT * FROM users WHERE user_id = ?', [me]))}<span>What small moment do you want to keep today?</span></summary>
+  <form data-form="post">
+    <label for="${id}-title">Title</label><input id="${id}-title" name="title" maxlength="120" required placeholder="A sentence worth remembering">
+    <div class="grid3">
+      <div><label for="${id}-date">Date</label><input id="${id}-date" name="date" type="date" value="${TODAY}" required></div>
+      <div><label for="${id}-vis">Who can see it</label><select id="${id}-vis" name="vis"><option value="public">Everyone</option><option value="followers">Followers</option><option value="private">Only me</option></select></div>
+      <div><label for="${id}-mood">Mood</label><select id="${id}-mood" name="mood"><option value="">No mood</option>${Object.keys(MOODS).map(m => `<option value="${m}">${MOODS[m]} ${m}</option>`).join('')}</select></div>
+    </div>
+    <div class="grid2">
+      <div><label for="${id}-cat">Category</label><select id="${id}-cat" name="cat"><option value="">None</option>${cats.map(c => `<option value="${c.category_id}">${esc(c.category_name)}</option>`).join('')}</select></div>
+      <div><label for="${id}-prompt">Answering a prompt</label><select id="${id}-prompt" name="prompt"><option value="">No prompt</option>${prompts.map(p => `<option value="${p.prompt_id}"${todayP && p.prompt_id === todayP.prompt_id ? ' selected' : ''}>${esc(nice(p.prompt_date))}: ${esc(p.prompt_text)}</option>`).join('')}</select></div>
+    </div>
+    <label>Content blocks</label><div class="blocks">${blockRow('text')}</div>
+    <div class="row-end"><button type="button" class="soft" data-act="addblock">+ Add a block</button><button class="primary" type="submit">Post tidbit</button></div>
+    <div class="msg"></div>
+  </form></details>`;
+}
+function blockRow(pref) {
+  const types = rows('SELECT * FROM content_type ORDER BY content_type_id');
+  return `<div class="block"><select aria-label="Block type">${types.map(t => `<option value="${t.content_type_id}"${t.type_name === pref ? ' selected' : ''}>${esc(t.type_name)}</option>`).join('')}</select>
+    <input aria-label="Text or caption" placeholder="Text, caption, or a rating like 4/5">
+    <input type="url" aria-label="Link" placeholder="Link, photo URL, or an Apple Music song link">
+    <label>Or upload a photo or song <input type="file" accept="image/*,audio/*"></label></div>`;
+}
+function submitPost(form) {
+  const f = form.elements, msg = form.querySelector('.msg'), v = x => (x.value || '').trim() || null;
+  const songId = one("SELECT content_type_id AS id FROM content_type WHERE type_name = 'song'").id;
+  const photoId = one("SELECT content_type_id AS id FROM content_type WHERE type_name = 'photo'").id;
+  const blocks = [...form.querySelectorAll('.block')].map(d => {
+    const [s, t, u] = d.querySelectorAll('select,input'), file = d.querySelector('input[type=file]').files[0];
+    let type = +s.value, url = (u.value || '').trim() || null;
+    if (file) { url = URL.createObjectURL(file); blobs.push(url); if (file.type.startsWith('image/')) type = photoId; if (file.type.startsWith('audio/')) type = songId; }
+    if (url && /^https:\/\/music\.apple\.com\//.test(url)) { url = url.replace('https://music.apple.com/', 'https://embed.music.apple.com/'); type = songId; }
+    return [type, (t.value || '').trim() || null, url];
+  }).filter(([, t, u]) => t || u);
+  const res = tx(() => {
+    exec('INSERT INTO tidbit (user_id, prompt_id, category_id, tidbit_date, title, visibility, mood) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [me, v(f.prompt) && +f.prompt.value, v(f.cat) && +f.cat.value, v(f.date), v(f.title), f.vis.value, v(f.mood)]);
+    const id = one('SELECT last_insert_rowid() AS id').id;
+    blocks.forEach((b, i) => exec('INSERT INTO content (tidbit_id, position, content_type_id, body, media_url) VALUES (?, ?, ?, ?, ?)', [id, i + 1, ...b]));
+    return id;
+  }, 'Your tidbit is in the journal.');
+  if (!res.ok) { msg.className = 'msg err'; msg.textContent = res.msg; return; }
+  freshId = res.r; render();
+}
+
+/* ---------- views ---------- */
+function people(list) {
+  return list.map(u => `<li><button class="who" type="button" data-act="user" data-id="${u.user_id}">${av(u)}<span><b>${esc(u.display_name)}</b><small>@${esc(u.username)}${u.bio ? ' · ' + esc(u.bio) : ''}</small></span></button>
+    ${u.user_id === me ? '<small class="note">you</small>' : `<button type="button" class="f ${u.following ? '' : 'primary'}" data-act="follow" data-id="${u.user_id}" data-on="${u.following ? 1 : 0}">${u.following ? 'Following' : 'Follow'}</button>`}</li>`).join('');
+}
+const usersQ = extra => rows(`SELECT u.*, EXISTS (SELECT 1 FROM follow f WHERE f.follower_id = $me AND f.followee_id = u.user_id) AS following FROM users u ${extra} ORDER BY u.display_name`, {$me: me});
+
+function vHome() {
+  const photos = rows(`SELECT c.media_url, c.body, t.title FROM content c JOIN content_type ct ON ct.content_type_id = c.content_type_id JOIN tidbit t ON t.tidbit_id = c.tidbit_id
+    WHERE ct.type_name = 'photo' AND ${visible('t')} ORDER BY t.tidbit_date DESC LIMIT 3`, {$me: me});
+  const fill = ['🌿', '☕', '✿'];
+  $('#collage').innerHTML = [0, 1, 2].map(i => { const p = photos[i];
+    return `<div class="pol"><div class="ph">${p && remoteOK || (p && p.media_url.startsWith('blob:')) ? `<img src="${esc(p.media_url)}" alt="">` : fill[i]}</div><span class="cap">${esc(p ? p.title : 'your moment here')}</span></div>`; }).join('');
+  $('#composeHome').innerHTML = composeHTML('ch');
+  const list = tidbits('t.user_id = $me OR t.user_id IN (SELECT followee_id FROM follow WHERE follower_id = $me)');
+  $('#homeNote').textContent = `${list.length} moments from you and the people you follow`;
+  $('#homeFeed').innerHTML = feedHTML(list, 'Follow a few people in Explore to fill your feed.');
+  const p = one('SELECT * FROM prompt WHERE prompt_date <= ? ORDER BY prompt_date DESC LIMIT 1', [TODAY]);
+  const n = p ? one('SELECT COUNT(*) AS n FROM tidbit WHERE prompt_id = ?', [p.prompt_id]).n : 0;
+  $('#promptCard').innerHTML = p ? `<span class="hand" style="font-size:22px">${p.prompt_date === TODAY ? "today's prompt" : 'latest prompt'}</span><p class="q">${esc(p.prompt_text)}</p>
+    <div class="row-end" style="margin:0"><small>${esc(nice(p.prompt_date))} · ${n} ${n === 1 ? 'answer' : 'answers'}</small><button type="button" data-act="answer" data-id="${p.prompt_id}">Answer it</button></div>` : '<p class="q">No prompt yet.</p>';
+  $('#suggest').innerHTML = people(usersQ('WHERE u.user_id <> $me AND u.user_id NOT IN (SELECT followee_id FROM follow WHERE follower_id = $me)').slice(0, 4)) || '<li class="note">You follow everyone. Popular!</li>';
+}
+function vExplore() {
+  const cats = rows('SELECT * FROM category ORDER BY category_name');
+  $('#cats').innerHTML = [['all', 'Everything'], ['prompts', 'Prompt answers'], ...cats.map(c => [String(c.category_id), c.category_name])]
+    .map(([k, n]) => `<button type="button" data-act="cat" data-id="${k}" aria-pressed="${exploreCat === k}">${esc(n)}</button>`).join('');
+  const where = exploreCat === 'all' ? '1' : exploreCat === 'prompts' ? 't.prompt_id IS NOT NULL' : 't.category_id = $cat';
+  $('#exploreFeed').innerHTML = feedHTML(tidbits(where, exploreCat.match(/^\d+$/) ? {$cat: +exploreCat} : {}), 'Nothing here yet. Be the first to post in this category.');
+  $('#everyone').innerHTML = people(usersQ(''));
+}
+function streaks(uid) {
+  const r = one(`SELECT COALESCE(MAX(len), 0) AS longest, COALESCE(MAX(CASE WHEN last >= date(?, '-1 day') THEN len END), 0) AS current FROM (
+      SELECT MAX(tidbit_date) AS last, COUNT(*) AS len FROM (
+        SELECT tidbit_date, julianday(tidbit_date) - ROW_NUMBER() OVER (ORDER BY tidbit_date) AS grp FROM tidbit WHERE user_id = ?) GROUP BY grp)`, [TODAY, uid]);
+  return r;
+}
+function vJournal() {
+  const s = streaks(me), n = one('SELECT COUNT(*) AS n FROM tidbit WHERE user_id = ?', [me]).n;
+  $('#jStats').innerHTML = `<div class="stat"><b>${s.current}</b><span>day streak right now</span></div><div class="stat"><b>${s.longest}</b><span>longest streak</span></div><div class="stat"><b>${n}</b><span>tidbits written</span></div>`;
+  $('#composeJournal').innerHTML = composeHTML('cj');
+  $('#journalFeed').innerHTML = feedHTML(tidbits('t.user_id = $me'), 'Your journal is empty. Write your first tidbit above.');
+  const days = new Set(rows('SELECT tidbit_date FROM tidbit WHERE user_id = ?', [me]).map(r => r.tidbit_date));
+  const cells = []; for (let i = 27; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = isoLocal(d); cells.push(`<div class="${days.has(k) ? 'on' : ''}${k === TODAY ? ' today' : ''}" title="${k}">${d.getDate()}</div>`); }
+  $('#cal').innerHTML = cells.join('');
+  $('#moods').innerHTML = rows('SELECT mood, COUNT(*) AS n FROM tidbit WHERE user_id = ? AND mood IS NOT NULL GROUP BY mood ORDER BY n DESC, mood', [me])
+    .map(m => `<span class="mood"><i>${MOODS[m.mood] || '💭'}</i>${esc(m.mood)} × ${m.n}</span>`).join('') || '<span class="note">No moods yet.</span>';
+}
+function vFavorites() {
+  const favs = rows(`SELECT w.*, c.category_name, t.title, t.tidbit_date,
+      (SELECT media_url FROM content x JOIN content_type ct ON ct.content_type_id = x.content_type_id WHERE x.tidbit_id = w.tidbit_id AND ct.type_name = 'photo' ORDER BY position LIMIT 1) AS photo
+    FROM weekly_favorite w JOIN category c ON c.category_id = w.category_id LEFT JOIN tidbit t ON t.tidbit_id = w.tidbit_id
+    WHERE w.user_id = ? ORDER BY w.week_start_date DESC, c.category_name`, [me]);
+  const weeks = [...new Set(favs.map(f => f.week_start_date))];
+  const icon = {Music: '♫', Food: '🍜', Travel: '✈', Gratitude: '✿', Books: '📖'};
+  $('#favList').innerHTML = weeks.length ? weeks.map(w => `<section class="week"><h3>Week of ${esc(nice(w))}</h3><div class="favs">${favs.filter(f => f.week_start_date === w).map(f => `
+    <article class="fav"><div class="top">${f.photo && (remoteOK || f.photo.startsWith('blob:')) ? `<img src="${esc(f.photo)}" alt="">` : icon[f.category_name] || '★'}</div>
+      <div class="body"><span class="tag" style="align-self:flex-start">${esc(f.category_name)}</span>${f.title ? `<b>${esc(f.title)}</b>` : '<b>No tidbit attached</b>'}
+      ${f.note ? `<span class="note">${esc(f.note)}</span>` : ''}<button type="button" class="soft" data-act="unfav" data-id="${f.favorite_id}">Remove</button></div></article>`).join('')}</div></section>`).join('')
+    : '<div class="empty">No favorites yet. Tap ☆ Favorite on any tidbit to pick one for its week.</div>';
+}
+function vProfile() {
+  const id = profileId || me, u = one(`SELECT u.*, (SELECT COUNT(*) FROM follow WHERE followee_id = u.user_id) AS ers, (SELECT COUNT(*) FROM follow WHERE follower_id = u.user_id) AS ing,
+      EXISTS (SELECT 1 FROM follow f WHERE f.follower_id = $me AND f.followee_id = u.user_id) AS following FROM users u WHERE u.user_id = $id`, {$me: me, $id: id});
+  const s = streaks(id), list = tidbits('t.user_id = $id', {$id: id}), mine = id === me;
+  $('#profHead').innerHTML = `<div class="prof">${av(u)}<div><h2>${esc(u.display_name)}</h2><div class="counts"><span>@${esc(u.username)}</span><span><b>${u.ers}</b> followers</span><span><b>${u.ing}</b> following</span><span><b>${s.current}</b>-day streak</span><span>joined ${esc(new Date(u.created_at.replace(' ', 'T') + 'Z').toLocaleDateString(undefined, {month: 'long', year: 'numeric'}))}</span></div>
+    ${u.bio ? `<p class="bio">“${esc(u.bio)}”</p>` : ''}
+    ${mine ? '' : `<button type="button" class="${u.following ? '' : 'primary'}" data-act="follow" data-id="${u.user_id}" data-on="${u.following ? 1 : 0}" style="margin-top:6px">${u.following ? 'Following' : 'Follow'}</button>`}</div></div>`;
+  $('#profFeedTitle').textContent = mine ? 'Your tidbits' : `${u.display_name.split(' ')[0]}'s tidbits`;
+  $('#profFeed').innerHTML = feedHTML(list, mine ? 'Nothing yet.' : 'Nothing you can see yet. Some entries may be private or for followers.');
+  const ers = rows('SELECT u.* FROM follow f JOIN users u ON u.user_id = f.follower_id WHERE f.followee_id = ? ORDER BY u.display_name', [id]);
+  const ing = rows('SELECT u.* FROM follow f JOIN users u ON u.user_id = f.followee_id WHERE f.follower_id = ? ORDER BY u.display_name', [id]);
+  const mini = l => l.map(x => `<li><button class="who" type="button" data-act="user" data-id="${x.user_id}">${av(x)}<span><b>${esc(x.display_name)}</b><small>@${esc(x.username)}</small></span></button></li>`).join('') || '<li class="note">No one yet.</li>';
+  $('#profRail').innerHTML = (mine ? `<form class="card" data-form="profile"><h2>Edit profile</h2>
+      <label for="pf-name">Display name</label><input id="pf-name" name="name" maxlength="60" required value="${esc(u.display_name)}">
+      <label for="pf-bio">Bio</label><textarea id="pf-bio" name="bio" rows="3" maxlength="4000">${esc(u.bio || '')}</textarea>
+      <div class="row-end"><span></span><button class="primary" type="submit">Save</button></div><div class="msg"></div></form>` : '') +
+    `<div class="card"><h2>Followers</h2><ul class="people">${mini(ers)}</ul></div><div class="card"><h2>Following</h2><ul class="people">${mini(ing)}</ul></div>`;
+}
+
+/* ---------- behind the app ---------- */
+function table(cols, vals) {
+  if (!vals.length) return '<p style="padding:14px;margin:0;color:var(--soft)">No rows.</p>';
+  return '<table><thead><tr>' + cols.map(c => `<th>${esc(c)}</th>`).join('') + '</tr></thead><tbody>' +
+    vals.map(r => '<tr>' + r.map(v => v === null ? '<td class="null">null</td>' : `<td${typeof v === 'number' ? ' class="num"' : ''}>${esc(v)}</td>`).join('') + '</tr>').join('') + '</tbody></table>';
+}
+const ORA = {};
+ORACLE.replace(/CREATE TABLE (\w+) \(([\s\S]*?)\n\);/g, (all, name, body) => {
+  const cols = {}; body.split('\n').forEach(l => { const m = /^\s+(\w+)\s+((?:NUMBER|VARCHAR2|DATE|TIMESTAMP)(?:\([^)]*\))?)/.exec(l); if (m && m[1] !== 'CONSTRAINT') cols[m[1]] = m[2]; });
+  const cons = body.split('\n').filter(l => /^\s+CONSTRAINT/.test(l)).map(l => l.trim().replace(/,$/, ''));
+  ORA[name] = {cols, cons, ddl: all};
+});
+function meta(t) {
+  const cols = db.exec(`PRAGMA table_info(${t})`)[0].values.map(([, name, , nn, , pk]) => ({name, nn, pk}));
+  const fks = (db.exec(`PRAGMA foreign_key_list(${t})`)[0] || {values: []}).values.map(v => ({to: v[2], from: v[3], col: v[4], del: v[6]}));
+  return {cols, fks};
+}
+const ERPOS = {follow: [30, 30], users: [30, 190], comments: [280, 30], reaction: [280, 315], weekly_favorite: [280, 470], prompt: [530, 30], tidbit: [530, 190], category: [530, 470], content_type: [780, 30], content: [780, 190]};
+function erSVG() {
+  const W = 200, boxes = {};
+  TABLES.forEach(t => { const m = meta(t), keys = m.cols.filter(c => c.pk || m.fks.some(f => f.from === c.name));
+    boxes[t] = {x: ERPOS[t][0], y: ERPOS[t][1], w: W, h: 34 + keys.length * 19, keys, m}; });
+  const edge = (b, tx2, ty2) => { const cx = b.x + b.w / 2, cy = b.y + b.h / 2, dx = tx2 - cx, dy = ty2 - cy;
+    const s = Math.min(Math.abs((b.w / 2) / (dx || 1e-9)), Math.abs((b.h / 2) / (dy || 1e-9))); return [cx + dx * s, cy + dy * s]; };
+  let lines = '';
+  TABLES.forEach(t => boxes[t].m.fks.forEach(f => { const a = boxes[t], b = boxes[f.to]; if (!b) return;
+    const [x1, y1] = edge(a, b.x + b.w / 2, b.y + b.h / 2), [x2, y2] = edge(b, a.x + a.w / 2, a.y + a.h / 2);
+    const ang = Math.atan2(y2 - y1, x2 - x1), ux = Math.cos(ang), uy = Math.sin(ang), px = -uy, py = ux;
+    // crow's foot (many) at child end, bar (one) at parent end
+    lines += `<path d="M${x1} ${y1} L${x2} ${y2}"/><path d="M${x1 + ux * 12} ${y1 + uy * 12} L${x1 + px * 7} ${y1 + py * 7} M${x1 + ux * 12} ${y1 + uy * 12} L${x1 - px * 7} ${y1 - py * 7}"/><path d="M${x2 - ux * 9 + px * 7} ${y2 - uy * 9 + py * 7} L${x2 - ux * 9 - px * 7} ${y2 - uy * 9 - py * 7}"/>`; }));
+  const bx = TABLES.map(t => { const b = boxes[t]; return `<g class="box${t === tableSel ? ' sel' : ''}" data-act="table" data-id="${t}" tabindex="0" role="button" aria-label="Inspect ${t}">
+    <rect class="bg" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="10"/><rect class="hd" x="${b.x}" y="${b.y}" width="${b.w}" height="28" rx="10"/><rect class="hd" x="${b.x}" y="${b.y + 18}" width="${b.w}" height="10"/>
+    <text class="t" x="${b.x + 12}" y="${b.y + 19}">${t}</text>
+    ${b.keys.map((c, i) => `<text class="kk" x="${b.x + 12}" y="${b.y + 47 + i * 19}">${c.pk ? 'PK' : ''}${c.pk && b.m.fks.some(f => f.from === c.name) ? '·' : ''}${b.m.fks.some(f => f.from === c.name) ? 'FK' : ''}</text><text x="${b.x + 52}" y="${b.y + 47 + i * 19}">${c.name}</text>`).join('')}</g>`; }).join('');
+  return `<svg viewBox="0 0 1000 ${Math.max(...TABLES.map(t => boxes[t].y + boxes[t].h)) + 20}" role="img" aria-label="Entity relationship diagram of the Tidbits tables">${lines}${bx}</svg>
+    <p class="note" style="margin:6px 8px 2px">Lines run from a foreign key (crow's foot, the "many" side) to the table it references (bar, the "one" side). Click a table to inspect it.</p>`;
+}
+function vTables() {
+  $('#er').innerHTML = erSVG();
+  $('#tlist').innerHTML = TABLES.map(t => `<button type="button" data-act="table" data-id="${t}" aria-pressed="${t === tableSel}"><span class="mono">${t}</span><small>${one('SELECT COUNT(*) AS n FROM ' + t).n} rows</small></button>`).join('');
+  const t = tableSel, m = meta(t), o = ORA[t] || {cols: {}, cons: [], ddl: ''}, data = db.exec(`SELECT * FROM ${t}`)[0];
+  $('#tdetail').innerHTML = `<h2 class="mono" style="font-family:'JetBrains Mono',monospace;font-size:24px">${t}</h2><p style="color:var(--soft);margin:6px 0 14px">${esc(ABOUT[t])}</p>
+    <div class="scroll"><table><thead><tr><th>Column</th><th>Data type (Oracle)</th><th>Keys</th><th>Required</th></tr></thead><tbody>
+    ${m.cols.map(c => { const fk = m.fks.find(f => f.from === c.name); return `<tr><td><code>${c.name}</code></td><td><code>${esc(o.cols[c.name] || '')}</code></td>
+      <td>${c.pk ? '<span class="badge b-pk">PK</span>' : ''}${fk ? `<span class="badge b-fk">FK</span> → <code>${fk.to}.${fk.col}</code>${fk.del !== 'NO ACTION' ? ` <small>(ON DELETE ${esc(fk.del)})</small>` : ''}` : ''}</td>
+      <td>${c.nn || c.pk ? '<span class="badge b-nn">NOT NULL</span>' : '<span class="badge b-op">optional</span>'}</td></tr>`; }).join('')}</tbody></table></div>
+    ${o.cons.length ? `<h3 class="h3s">Constraints</h3><ul style="margin:0;padding-left:20px">${o.cons.map(c => `<li class="mono" style="margin:4px 0">${esc(c.replace(/\s+/g, ' '))}</li>`).join('')}</ul>` : ''}
+    <details class="ddl"><summary>Show the Oracle CREATE TABLE statement</summary><pre>${esc(o.ddl)}</pre></details>
+    <h3 class="h3s">Records <small style="font-family:'DM Sans';font-weight:400;color:var(--soft);font-size:14px">· live, including anything you add in the app</small></h3>
+    <div class="scroll" style="max-height:440px">${data ? table(data.columns, data.values) : table([], [])}</div>`;
+}
+function vQueries() {
+  const groups = [...new Set(QUERIES.map(q => q.group))];
+  $('#qlist').innerHTML = groups.map(g => `<h4>${esc(g)}</h4>` + QUERIES.map((q, i) => q.group === g ? `<button type="button" data-act="query" data-id="${i}" aria-pressed="${i === querySel}"><span>${esc(q.title)}</span><small>${q.label}</small></button>` : '').join('')).join('');
+  const q = QUERIES[querySel];
+  let out = '', count = '';
+  try { const r = db.exec(q.sql).at(-1); out = r ? table(r.columns, r.values) : table([], []); count = (r ? r.values.length : 0) + ' rows'; }
+  catch (e) { out = `<p class="msg err" style="display:block;margin:12px">${esc(e.message)}</p>`; }
+  $('#qdetail').innerHTML = `<div class="qhead"><span class="tag">${q.label} · ${esc(q.group)}</span><h2 style="margin-top:10px">${esc(q.title)}</h2><p>${esc(q.desc)}</p></div>
+    <pre>${esc(q.sql)}</pre>${q.oracle ? `<p class="note">In the Oracle script this line reads <code class="mono">${esc(q.oracle)}</code>; the rest is identical.</p>` : ''}
+    <div class="row-end"><span class="note" style="margin:0">Results from the live database · ${count}</span><button type="button" class="primary" data-act="runq">Run again</button></div>
+    <div class="scroll" style="margin-top:10px;max-height:480px">${out}</div>`;
+}
+function runRule(i) {
+  const r = RULES[i], res = {};
+  db.run('SAVEPOINT rt');
+  try { db.run(r.valid); res.valid = {ok: true}; if (r.check) { const c = db.exec(r.check)[0]; res.check = c.columns[0] + ' = ' + c.values[0][0]; } }
+  catch (e) { res.valid = {ok: false, err: e.message}; }
+  try { db.run(r.invalid); res.invalid = {ok: true}; } catch (e) { res.invalid = {ok: false, err: e.message}; }
+  db.run('ROLLBACK TO rt'); db.run('RELEASE rt');
+  res.pass = res.valid.ok && !res.invalid.ok; ruleState[i] = res;
+}
+function vRules() {
+  const kinds = ['All', ...new Set(RULES.map(r => r.kind))];
+  $('#rkinds').innerHTML = kinds.map(k => `<button type="button" data-act="rkind" data-id="${esc(k)}" aria-pressed="${k === ruleKind}">${esc(k)}</button>`).join('');
+  const done = Object.values(ruleState), passed = done.filter(r => r.pass).length;
+  $('#rsum').textContent = done.length ? `${passed} of ${done.length} tests passed. Each test runs inside a savepoint and is rolled back, so your data never changes.` : 'Each test runs a valid example (should be accepted) and an invalid one (should be refused), then rolls both back.';
+  $('#rules').innerHTML = RULES.map((r, i) => { if (ruleKind !== 'All' && r.kind !== ruleKind) return ''; const s = ruleState[i];
+    return `<article class="rule"><div class="rule-h"><h3>${esc(r.rule)}</h3><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="kind" data-k="${esc(r.kind)}">${esc(r.kind)}</span><code class="mono" style="font-size:12px">${esc(r.table)} · ${esc(r.name)}</code></span></div>
+      <div class="ex"><div><h4>Valid example: should be accepted</h4><code>${esc(r.valid)}</code>${s ? `<div class="res ${s.valid.ok ? 'good' : 'bad'}">${s.valid.ok ? '✓ Accepted' + (s.check ? ` · ${esc(s.check)}` : '') : '✗ Refused: ' + esc(s.valid.err)}</div>` : ''}</div>
+      <div><h4>Invalid example: should be refused</h4><code>${esc(r.invalid)}</code>${s ? `<div class="res ${s.invalid.ok ? 'bad' : 'good'}">${s.invalid.ok ? '✗ Accepted, but should have been refused' : '✓ Refused · ' + esc(s.invalid.err)}</div>` : ''}</div></div>
+      <div class="row-end"><p class="why" style="margin:0">${esc(r.why)}</p><span style="display:flex;gap:8px;align-items:center">${s ? `<span class="verdict ${s.pass ? 'pass' : 'fail'}">${s.pass ? 'Pass' : 'Fail'}</span>` : ''}<button type="button" data-act="rule" data-id="${i}">${s ? 'Run again' : 'Run test'}</button></span></div></article>`; }).join('');
+}
+function vBehind(tab) {
+  document.querySelectorAll('.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#behind-' + tab ? 'page' : 'false'));
+  ['tables', 'queries', 'rules'].forEach(k => $('#b-' + k).hidden = k !== tab);
+  ({tables: vTables, queries: vQueries, rules: vRules})[tab]();
+}
+
+/* ---------- routing ---------- */
+const ROUTES = ['home', 'explore', 'journal', 'favorites', 'profile', 'behind-tables', 'behind-queries', 'behind-rules'];
+function route() { const h = location.hash.slice(1); return ROUTES.includes(h) ? h : 'home'; }
+function render() {
+  if (!db) return;
+  const r = route(), view = r.startsWith('behind') ? 'behind' : r;
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
+  document.querySelectorAll('nav.main a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + r ? 'page' : 'false'));
+  $('.behind-link').setAttribute('aria-current', view === 'behind' ? 'page' : 'false');
+  if (r !== 'profile') profileId = null;
+  ({home: vHome, explore: vExplore, journal: vJournal, favorites: vFavorites, profile: vProfile})[view]?.();
+  if (view === 'behind') vBehind(r.split('-')[1]);
+  freshId = null;
+}
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || !db) return;
+  const id = b.dataset.id, act = b.dataset.act, n = +id;
+  if (act === 'react') {
+    const on = b.getAttribute('aria-pressed') === 'true';
+    const r = tx(() => on ? exec('DELETE FROM reaction WHERE user_id = ? AND tidbit_id = ?', [me, n]) : exec('INSERT INTO reaction (user_id, tidbit_id) VALUES (?, ?)', [me, n]));
+    render(); if (!r.ok) showMsg(n, r.msg);
+  } else if (act === 'cmt') { const c = b.closest('.tb').querySelector('.cmts'); c.hidden = false; c.querySelector('input').focus(); }
+  else if (act === 'fav') {
+    const slot = b.closest('.tb').querySelector('.fslot');
+    if (slot.innerHTML) { slot.innerHTML = ''; return; }
+    const t = one('SELECT * FROM tidbit WHERE tidbit_id = ?', [n]), cats = rows('SELECT * FROM category ORDER BY category_name');
+    slot.innerHTML = `<form class="fform" data-form="fav" data-id="${n}"><select name="cat" aria-label="Category">${cats.map(c => `<option value="${c.category_id}"${c.category_id === t.category_id ? ' selected' : ''}>${esc(c.category_name)}</option>`).join('')}</select>
+      <input name="note" maxlength="200" placeholder="Why this one? (optional)" aria-label="Note"><button class="primary" type="submit">Save favorite</button><p>Saves as your pick for the week of ${esc(nice(monday(t.tidbit_date)))}.</p></form>`;
+  } else if (act === 'unfav') { tx(() => exec('DELETE FROM weekly_favorite WHERE favorite_id = ? AND user_id = ?', [n, me]), 'Removed from favorites.'); render(); }
+  else if (act === 'del') {
+    tx(() => {
+      exec('DELETE FROM reaction WHERE tidbit_id = ?', [n]); exec('DELETE FROM comments WHERE tidbit_id = ?', [n]);
+      exec('UPDATE weekly_favorite SET tidbit_id = NULL WHERE tidbit_id = ?', [n]);
+      exec('DELETE FROM tidbit WHERE tidbit_id = ? AND user_id = ?', [n, me]);
+    }, 'Tidbit deleted. Its content blocks went with it (ON DELETE CASCADE).'); render();
+  } else if (act === 'follow') {
+    const on = b.dataset.on === '1';
+    const r = tx(() => on ? exec('DELETE FROM follow WHERE follower_id = ? AND followee_id = ?', [me, n]) : exec('INSERT INTO follow (follower_id, followee_id) VALUES (?, ?)', [me, n]),
+      on ? 'Unfollowed.' : 'Following. Their followers-only tidbits are now in your feed.');
+    if (!r.ok) toast(r.msg); render();
+  } else if (act === 'user') { profileId = n; if (location.hash === '#profile') render(); else location.hash = 'profile'; window.scrollTo(0, 0); }
+  else if (act === 'write' || act === 'answer') {
+    if (route() !== 'home') location.hash = 'home';
+    setTimeout(() => { const d = $('#ch'); d.open = true; if (act === 'answer') d.querySelector('[name=prompt]').value = id; d.scrollIntoView({behavior: 'smooth', block: 'center'}); d.querySelector('[name=title]').focus({preventScroll: true}); }, 30);
+  } else if (act === 'addblock') { const box = b.closest('form').querySelector('.blocks'); if (box.children.length < 6) box.insertAdjacentHTML('beforeend', blockRow('text')); }
+  else if (act === 'cat') { exploreCat = id; vExplore(); }
+  else if (act === 'table') { tableSel = id; vTables(); }
+  else if (act === 'query') { querySel = n; vQueries(); }
+  else if (act === 'runq') vQueries();
+  else if (act === 'rule') { runRule(n); vRules(); }
+  else if (act === 'runall') { RULES.forEach((r, i) => runRule(i)); ruleKind = 'All'; vRules(); }
+  else if (act === 'rkind') { ruleKind = id; vRules(); }
+  else if (act === 'reset') { if (b.dataset.sure) { build(); toast('Demo data restored.'); delete b.dataset.sure; b.textContent = 'Reset demo data'; } else { b.dataset.sure = 1; b.textContent = 'Click again to reset'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Reset demo data'; }, 3000); } }
+});
+document.addEventListener('keydown', e => { const g = e.target.closest('g[data-act="table"]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tableSel = g.dataset.id; vTables(); } });
+function showMsg(id, text) { const m = document.querySelector(`.view.on [data-m="${id}"]`); if (m) { m.className = 'msg err'; m.textContent = text; } }
+document.addEventListener('submit', e => {
+  const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault();
+  const kind = f.dataset.form, n = +f.dataset.id;
+  if (kind === 'post') submitPost(f);
+  else if (kind === 'cmt') { const text = f.querySelector('input').value.trim(); if (!text) return;
+    const r = tx(() => exec('INSERT INTO comments (tidbit_id, user_id, body) VALUES (?, ?, ?)', [n, me, text]), 'Comment posted.'); render(); if (!r.ok) showMsg(n, r.msg); }
+  else if (kind === 'fav') { const t = one('SELECT * FROM tidbit WHERE tidbit_id = ?', [n]);
+    const r = tx(() => exec('INSERT INTO weekly_favorite (user_id, category_id, tidbit_id, week_start_date, note) VALUES (?, ?, ?, ?, ?)', [me, +f.cat.value, n, monday(t.tidbit_date), f.note.value.trim() || null]), 'Saved to your weekly favorites.');
+    if (!r.ok) { const p = f.querySelector('p'); p.textContent = r.msg; p.style.color = 'var(--err)'; } else render(); }
+  else if (kind === 'profile') { const r = tx(() => exec('UPDATE users SET display_name = ?, bio = ? WHERE user_id = ?', [f.name.value.trim(), f.bio.value.trim() || null, me]), 'Profile updated.');
+    if (!r.ok) { const m = f.querySelector('.msg'); m.className = 'msg err'; m.textContent = r.msg; } else { fillMe(); render(); } }
+});
+$('#me').addEventListener('change', e => { me = +e.target.value; profileId = null; render(); });
+function fillMe() { $('#me').innerHTML = rows('SELECT user_id, display_name FROM users ORDER BY user_id').map(u => `<option value="${u.user_id}"${u.user_id === me ? ' selected' : ''}>${esc(u.display_name)}</option>`).join(''); }
+
+function build() {
+  blobs.forEach(u => URL.revokeObjectURL(u)); blobs = [];
+  db = new SQL.Database(); db.exec(SCHEMA); db.exec(SEED); me = 1; profileId = null;
+  Object.keys(ruleState).forEach(k => delete ruleState[k]);
+  fillMe(); render();
+}
+// Photos and Apple Music players load from other websites. Netlify allows that; the claude.ai preview blocks it,
+// so check once with a photo from the data and show plain links if it can't load.
+function probe() {
+  const u = (one("SELECT media_url FROM content WHERE media_url LIKE 'https://thumb.wikimedia.org/%' LIMIT 1") || {}).media_url; if (!u) return;
+  const img = new Image(); img.onload = () => { remoteOK = true; render(); }; img.src = u;
+}
+initSqlJs().then(s => { SQL = s; $('#loading').remove(); build(); probe(); })
+  .catch(e => { $('#loading').textContent = 'Could not open the journal: ' + e.message; });
+}
+</script>
+</body>
+</html>
