@@ -6,6 +6,10 @@ Morgan Lin, Leena Fadul, Leyla Dickinson
 
 *Know who they are, not just what they post.*
 
+Social media makes it easier than ever to share our lives, but does it actually help us get to know each other? We constantly scroll through photos, stories, and updates, sharing everything from major milestones to carefully curated snapshots of our lives. We can have hundreds of friends and followers yet still feel disconnected, often knowing what someone does rather than who they really are.
+
+Our journaling app aims to bridge that gap through small, meaningful moments called Tidbits. Users can share everyday thoughts, experiences, photos, songs, or anything that gives others a glimpse into their personality. Entries can be kept private or shared with friends, creating a more personal way to connect without the pressure of constantly posting or maintaining a curated online presence.
+
 Tidbits is a social journaling app where users can record one small moment each day. Each post, or “tidbit,” can contain text, photos, songs, links and ratings in a specific order. Users can also follow each other, react to posts, leave comments and choose weekly favorites. For our project, we designed and implemented the database in Oracle SQL and built an optional web app using the same schema and sample data.
 
 # **I. Project files**
